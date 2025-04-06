@@ -1,12 +1,34 @@
+// FIXME: add support for tetris related issues (debounce, multi input)
 class InputHandler {
-    field int currentLevel;
-    field int currentGameSpeed;
+    field EventEmiiter eventEmiiter;
 
-    constructor ScoreLabel.new() {
-
+    // Constructor: receives a reference to the game.
+    constructor InputHandler new() {
         return this;
     }
 
-    method void init() {}
+    method void dispose() {
+        do Memory.deAlloc(this);
+        return;
+    }
 
+    method void injectEventEmiiter(EventEmiiter eventEmiiter) {
+        this.eventEmiiter = eventEmiiter;
+    }
+
+    // The update method polls for a key press.
+    method void update() {
+        var int key;
+        // Read the current key code from the keyboard.
+        let key = Keyboard.getKey(); // Assumes getKey() returns 0 if no key is pressed.
+        if (key != 0) {
+            // Pass the key code to the game's processInput method.
+            do eventEmiiter.emit(1, 1);
+            // Wait until the key is released to prevent repeated inputs.
+            while (Keyboard.getKey() != 0) {
+                // Busy-wait: do nothing until the key is released.
+            }
+        }
+        return;
+    }
 }

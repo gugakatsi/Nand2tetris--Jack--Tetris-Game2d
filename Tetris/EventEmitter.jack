@@ -1,12 +1,50 @@
-class EventEmiiter {
-    field int currentLevel;
-    field int currentGameSpeed;
+// EventEmitter.jack
+class EventEmitter {
+    field int subscriberCount;
+    // Hardcoded cause jack doesn't support inheritance
+    field MainScene mainSceneSub;
+    field RetryScene retrySceneSub;
+    field Game gameSub; 
+    field InputHandler inputHandlerSub;
 
-    constructor EventEmiiter.new() {
-
+    constructor EventEmitter new() {
+        let subscriberCount = 2;
         return this;
+    }
+
+    method void dispose() {
+        do Memory.deAlloc(this);
+        return;
     }
 
     method void init() {}
 
+    method void injectMainSceneSub(MainScene scene) {
+        this.mainSceneSub = scene;
+        return;
+    }
+
+    method void injectRetrySceneSub(RetryScene scene) {
+        this.retrySceneSub = scene;
+        return;
+    }
+
+    method void injectGameSub(Game game) {
+        this.gameSub = game;
+        return;
+    }
+
+    method void injectInputHandlerSub(InputHandler inputHandler) {
+        this.inputHandler = inputHandler;
+        return;
+    }
+
+    // Emit an event to all subscribers.
+    method void emit(int eventType, int data) {
+        do mainSceneSub.handleEvent(eventType, data);
+        do retrySceneSub.handleEvent(eventType, data);
+        do gameSub.handleEvent(eventType, data);
+        do inputHandler.handleEvent(eventType, data);
+        return;
+    }
 }

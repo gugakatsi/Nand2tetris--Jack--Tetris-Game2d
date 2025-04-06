@@ -2,7 +2,7 @@ class Grid {
     field int currentLevel;
     field int currentGameSpeed;
 
-    constructor Grid.new() {
+    constructor Grid new() {
 
         return this;
     }

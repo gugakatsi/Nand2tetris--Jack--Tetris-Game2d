@@ -1,8 +1,8 @@
-class RetryMenu {
+class RetryScene {
     field int currentLevel;
     field int currentGameSpeed;
 
-    constructor RetryMenu.new() {
+    constructor RetryScene new() {
 
         return this;
     }

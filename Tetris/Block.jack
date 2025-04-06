@@ -2,7 +2,7 @@ class Block {
     field int currentLevel;
     field int currentGameSpeed;
 
-    constructor Block.new() {
+    constructor Block new() {
 
         return this;
     }

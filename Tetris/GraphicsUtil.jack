@@ -2,7 +2,7 @@ class GraphicsUtil {
     field int currentLevel;
     field int currentGameSpeed;
 
-    constructor GraphicsUtil.new() {
+    constructor GraphicsUtil new() {
 
         return this;
     }

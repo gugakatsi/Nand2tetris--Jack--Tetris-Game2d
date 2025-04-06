@@ -1,0 +1,12 @@
+class Scores {
+    field int currentLevel;
+    field int currentGameSpeed;
+
+    constructor Scores new() {
+
+        return this;
+    }
+
+    method void init() {}
+
+}

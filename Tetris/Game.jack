@@ -1,12 +1,114 @@
 class Game {
-    field int currentLevel;
-    field int currentGameSpeed;
+field EventEmiiter eventEmiiter;
+field InputHandler inputHandler;
 
-    constructor GraphicsUtil.new() {
+field BagRandom BagRandom;
+field Scores scores;
 
-        return this;
+field MainScene mainScene;
+field RetryScene retryScene;
+
+field string SCENE_MAIN = "MAIN";
+field string SCENE_RETRY = "RETRY";
+field string currentScene;
+
+field int tick;
+field int delay;
+
+constructor Game.new() {
+    let currentScene = SCENE_MAIN;
+
+    let eventEmiiter = EventEmiiter.new();
+    let inputHandler = InputHandler.new();
+    
+    let bagRandom = BagRandom.new();
+    let scores = Scores.new();
+
+    let mainScene = MainScene.new();
+    let retryScene = RetryScene.new();
+
+    // inject subscribers into EventEmitter
+    do eventEmiiter.injectMainSceneSub(mainScene);
+    do eventEmiiter.injectRetrySceneSub(retryScene);
+    do eventEmiiter.injectGameSub(this);
+    do eventEmiiter.injectInputSub(inputHandler);
+    
+    let tick = 0;
+    let delay = 500;
+
+    return this;
+}
+
+/** Disposes this Game. */
+method void dispose() {
+    do Memory.deAlloc(this);
+    return;
+}
+
+// FIXME: A simple busy-wait delay routine (since Hack doesn't have a built-in timer)
+method void wait(int time) {
+    var int i;
+    let i = 0;
+    while (i < time) {
+        let i = i + 1;
+    }
+    return;
+}
+
+method void handleEvent(int eventType, int data) {
+    if (eventType == 1) {
+        do Screen.clear();
+        do Screen.drawRect(20, 20, 200, 400, 1);
+    }
+}
+
+method void init() {
+    eventEmmiter.init();
+    InputHandler.init();
+
+    bagRandom.init();
+    scores.init();
+
+    mainScene.init();
+    retryScene.init();
+
+    return;
+}
+
+method void update() {
+    // Update game modules
+
+    // Poll for input first:
+    do inputHandler.update();
+
+    // Update scenes
+    if (currentScene == SCENE_MAIN) {
+        do mainScene.update()
+    } else {
+        do retryScene.update();
     }
 
-    method void init() {}
+    return;
+}
+
+method void draw() {
+    if (currentScene == SCENE_MAIN) {
+        do mainScene.draw();
+    } else {
+        do retryScene.draw();
+    }
+
+    return;
+}
+
+method void run() {
+    while (true) {
+        do wait(delay);
+        do update();
+        do draw();
+        let tick = tick + 1;
+    }
+    return;
+}
 
 }

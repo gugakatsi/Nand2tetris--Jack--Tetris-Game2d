@@ -2,7 +2,7 @@ class Leveling {
     field int currentLevel;
     field int currentGameSpeed;
 
-    constructor Leveling.new() {
+    constructor Leveling new() {
 
         return this;
     }

@@ -2,7 +2,7 @@ class ScoreLabel {
     field int currentLevel;
     field int currentGameSpeed;
 
-    constructor ScoreLabel.new() {
+    constructor ScoreLabel new() {
 
         return this;
     }

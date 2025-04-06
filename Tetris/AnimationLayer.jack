@@ -1,8 +1,8 @@
 class AnimationLayer {
     field int currentLevel;
     field int currentGameSpeed;
-    
-    constructor AnimationLayer.new() {
+
+    constructor AnimationLayer new() {
 
         return this;
     }

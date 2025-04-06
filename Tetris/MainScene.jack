@@ -1,0 +1,12 @@
+class MainScene {
+    field int currentLevel;
+    field int currentGameSpeed;
+
+    constructor MainScene new() {
+
+        return this;
+    }
+
+    method void init() {}
+
+}
