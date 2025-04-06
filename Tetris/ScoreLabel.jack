@@ -1,0 +1,12 @@
+class ScoreLabel {
+    field int currentLevel;
+    field int currentGameSpeed;
+
+    constructor ScoreLabel.new() {
+
+        return this;
+    }
+
+    method void init() {}
+
+}

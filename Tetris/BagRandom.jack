@@ -1,0 +1,12 @@
+class BagRandom {
+    field int currentLevel;
+    field int currentGameSpeed;
+
+    constructor BagRandom.new() {
+
+        return this;
+    }
+
+    method void init() {}
+
+}

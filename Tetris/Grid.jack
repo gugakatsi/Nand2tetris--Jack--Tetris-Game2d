@@ -1,0 +1,12 @@
+class Grid {
+    field int currentLevel;
+    field int currentGameSpeed;
+
+    constructor Grid.new() {
+
+        return this;
+    }
+
+    method void init() {}
+
+}

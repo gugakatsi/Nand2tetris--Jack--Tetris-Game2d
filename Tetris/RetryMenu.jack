@@ -1,0 +1,12 @@
+class RetryMenu {
+    field int currentLevel;
+    field int currentGameSpeed;
+
+    constructor RetryMenu.new() {
+
+        return this;
+    }
+
+    method void init() {}
+
+}
