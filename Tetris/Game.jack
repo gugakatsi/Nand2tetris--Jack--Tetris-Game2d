@@ -1,37 +1,39 @@
 class Game {
-field EventEmiiter eventEmiiter;
+
+field EventEmitter eventEmitter;
 field InputHandler inputHandler;
 
-field BagRandom BagRandom;
-field Scores scores;
+field BagRandom bagRandom;
 
 field MainScene mainScene;
 field RetryScene retryScene;
 
-field string SCENE_MAIN = "MAIN";
-field string SCENE_RETRY = "RETRY";
-field string currentScene;
+field String SCENE_MAIN;
+field String SCENE_RETRY;
+field String currentScene;
 
 field int tick;
 field int delay;
 
-constructor Game.new() {
+constructor Game new() {
+    let SCENE_MAIN = "MAIN";
+    let SCENE_RETRY = "RETRY";
+
     let currentScene = SCENE_MAIN;
 
-    let eventEmiiter = EventEmiiter.new();
+    let eventEmitter = EventEmitter.new();
     let inputHandler = InputHandler.new();
     
     let bagRandom = BagRandom.new();
-    let scores = Scores.new();
 
     let mainScene = MainScene.new();
     let retryScene = RetryScene.new();
 
     // inject subscribers into EventEmitter
-    do eventEmiiter.injectMainSceneSub(mainScene);
-    do eventEmiiter.injectRetrySceneSub(retryScene);
-    do eventEmiiter.injectGameSub(this);
-    do eventEmiiter.injectInputSub(inputHandler);
+    do eventEmitter.injectMainSceneSub(mainScene);
+    do eventEmitter.injectRetrySceneSub(retryScene);
+    do eventEmitter.injectGameSub(this);
+    do eventEmitter.injectInputHandlerSub(inputHandler);
     
     let tick = 0;
     let delay = 500;
@@ -56,21 +58,21 @@ method void wait(int time) {
 }
 
 method void handleEvent(int eventType, int data) {
-    if (eventType == 1) {
-        do Screen.clear();
-        do Screen.drawRect(20, 20, 200, 400, 1);
+    if (eventType = 1) {
+        do Screen.setColor(true);
+        do Screen.drawRectangle(0, 0, 30, 30);
     }
+    return;
 }
 
 method void init() {
-    eventEmmiter.init();
-    InputHandler.init();
+    do eventEmitter.init();
+    do inputHandler.init();
 
-    bagRandom.init();
-    scores.init();
+    do bagRandom.init();
 
-    mainScene.init();
-    retryScene.init();
+    do mainScene.init();
+    do retryScene.init();
 
     return;
 }
@@ -82,8 +84,8 @@ method void update() {
     do inputHandler.update();
 
     // Update scenes
-    if (currentScene == SCENE_MAIN) {
-        do mainScene.update()
+    if (currentScene = SCENE_MAIN) {
+        do mainScene.update();
     } else {
         do retryScene.update();
     }
@@ -92,7 +94,7 @@ method void update() {
 }
 
 method void draw() {
-    if (currentScene == SCENE_MAIN) {
+    if (currentScene = SCENE_MAIN) {
         do mainScene.draw();
     } else {
         do retryScene.draw();

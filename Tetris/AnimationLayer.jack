@@ -7,6 +7,8 @@ class AnimationLayer {
         return this;
     }
 
-    method void init() {}
+    method void init() {
+        return;
+    }
 
 }

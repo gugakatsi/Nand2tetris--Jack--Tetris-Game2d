@@ -7,6 +7,20 @@ class MainScene {
         return this;
     }
 
-    method void init() {}
+    method void handleEvent(int eventType, int data) {
+        return;
+    }
+
+    method void init() {
+        return;
+    }
+
+    method void update() {
+        return;
+    }
+
+    method void draw() {
+        return;
+    }
 
 }

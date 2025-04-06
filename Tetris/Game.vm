@@ -1,0 +1,204 @@
+function Game.new 0
+    push constant 11
+    call Memory.alloc 1
+    pop pointer 0
+    push constant 4
+    call String.new 1
+    push constant 77
+    call String.appendChar 2
+    push constant 65
+    call String.appendChar 2
+    push constant 73
+    call String.appendChar 2
+    push constant 78
+    call String.appendChar 2
+    pop this 6
+    push constant 5
+    call String.new 1
+    push constant 82
+    call String.appendChar 2
+    push constant 69
+    call String.appendChar 2
+    push constant 84
+    call String.appendChar 2
+    push constant 82
+    call String.appendChar 2
+    push constant 89
+    call String.appendChar 2
+    pop this 7
+    push this 6
+    pop this 8
+    call EventEmitter.new 0
+    pop this 0
+    call InputHandler.new 0
+    pop this 1
+    call BagRandom.new 0
+    pop this 2
+    call Scores.new 0
+    pop this 3
+    call MainScene.new 0
+    pop this 4
+    call RetryScene.new 0
+    pop this 5
+    push this 0
+    push this 4
+    call EventEmitter.injectMainSceneSub 2
+    pop temp 0
+    push this 0
+    push this 5
+    call EventEmitter.injectRetrySceneSub 2
+    pop temp 0
+    push this 0
+    push pointer 0
+    call EventEmitter.injectGameSub 2
+    pop temp 0
+    push this 0
+    push this 1
+    call EventEmitter.injectInputHandlerSub 2
+    pop temp 0
+    push constant 0
+    pop this 9
+    push constant 500
+    pop this 10
+    push pointer 0
+    return
+function Game.dispose 0
+    push argument 0
+    pop pointer 0
+    push pointer 0
+    call Memory.deAlloc 1
+    pop temp 0
+    push constant 0
+    return
+function Game.wait 1
+    push argument 0
+    pop pointer 0
+    push constant 0
+    pop local 0
+label Game_0
+    push local 0
+    push argument 1
+    lt
+    not
+    if-goto Game_1
+    push local 0
+    push constant 1
+    add
+    pop local 0
+    goto Game_0
+label Game_1
+    push constant 0
+    return
+function Game.handleEvent 0
+    push argument 0
+    pop pointer 0
+    push argument 1
+    push constant 1
+    eq
+    not
+    if-goto Game_3
+    push constant 1
+    neg
+    call Screen.setColor 1
+    pop temp 0
+    push constant 0
+    push constant 0
+    push constant 30
+    push constant 30
+    call Screen.drawRectangle 4
+    pop temp 0
+    goto Game_2
+label Game_3
+label Game_2
+    push constant 0
+    return
+function Game.init 0
+    push argument 0
+    pop pointer 0
+    push this 0
+    call EventEmitter.init 1
+    pop temp 0
+    push this 1
+    call InputHandler.init 1
+    pop temp 0
+    push this 2
+    call BagRandom.init 1
+    pop temp 0
+    push this 3
+    call Scores.init 1
+    pop temp 0
+    push this 4
+    call MainScene.init 1
+    pop temp 0
+    push this 5
+    call RetryScene.init 1
+    pop temp 0
+    push constant 0
+    return
+function Game.update 0
+    push argument 0
+    pop pointer 0
+    push this 1
+    call InputHandler.update 1
+    pop temp 0
+    push this 8
+    push this 6
+    eq
+    not
+    if-goto Game_5
+    push this 4
+    call MainScene.update 1
+    pop temp 0
+    goto Game_4
+label Game_5
+    push this 5
+    call RetryScene.update 1
+    pop temp 0
+label Game_4
+    push constant 0
+    return
+function Game.draw 0
+    push argument 0
+    pop pointer 0
+    push this 8
+    push this 6
+    eq
+    not
+    if-goto Game_7
+    push this 4
+    call MainScene.draw 1
+    pop temp 0
+    goto Game_6
+label Game_7
+    push this 5
+    call RetryScene.draw 1
+    pop temp 0
+label Game_6
+    push constant 0
+    return
+function Game.run 0
+    push argument 0
+    pop pointer 0
+label Game_8
+    push constant 1
+    neg
+    not
+    if-goto Game_9
+    push pointer 0
+    push this 10
+    call Game.wait 2
+    pop temp 0
+    push pointer 0
+    call Game.update 1
+    pop temp 0
+    push pointer 0
+    call Game.draw 1
+    pop temp 0
+    push this 9
+    push constant 1
+    add
+    pop this 9
+    goto Game_8
+label Game_9
+    push constant 0
+    return

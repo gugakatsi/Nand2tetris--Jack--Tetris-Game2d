@@ -17,34 +17,36 @@ class EventEmitter {
         return;
     }
 
-    method void init() {}
+    method void init() {
+        return;
+    }
 
     method void injectMainSceneSub(MainScene scene) {
-        this.mainSceneSub = scene;
+        let mainSceneSub = scene;
         return;
     }
 
     method void injectRetrySceneSub(RetryScene scene) {
-        this.retrySceneSub = scene;
+        let retrySceneSub = scene;
         return;
     }
 
     method void injectGameSub(Game game) {
-        this.gameSub = game;
+        let gameSub = game;
         return;
     }
 
     method void injectInputHandlerSub(InputHandler inputHandler) {
-        this.inputHandler = inputHandler;
+        let inputHandlerSub = inputHandler;
         return;
     }
-
+    
     // Emit an event to all subscribers.
     method void emit(int eventType, int data) {
         do mainSceneSub.handleEvent(eventType, data);
         do retrySceneSub.handleEvent(eventType, data);
         do gameSub.handleEvent(eventType, data);
-        do inputHandler.handleEvent(eventType, data);
+        do inputHandlerSub.handleEvent(eventType, data);
         return;
     }
 }
