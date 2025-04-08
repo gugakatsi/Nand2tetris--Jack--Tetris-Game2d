@@ -37,8 +37,8 @@ class Square {
       do Screen.drawRectangle(x, y, x + size, y + size);
       return;
    }
-
-    /** Increments the square size by 2 pixels. */
+   
+   /** Increments the square size by 2 pixels. */
    method void incSize() {
       if (((y + size) < 254) & ((x + size) < 510)) {
          do erase();

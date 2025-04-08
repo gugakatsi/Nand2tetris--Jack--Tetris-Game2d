@@ -1,9 +1,8 @@
 class MainScene {
-    field int currentLevel;
-    field int currentGameSpeed;
+    field Grid grid;
 
     constructor MainScene new() {
-
+        let grid = Grid.new(15, 15, 10, 20);
         return this;
     }
 
@@ -12,14 +11,17 @@ class MainScene {
     }
 
     method void init() {
+        do grid.simulateFullLines();
         return;
     }
 
     method void update() {
+        // do grid.update();
         return;
     }
 
     method void draw() {
+        do grid.draw();
         return;
     }
 
