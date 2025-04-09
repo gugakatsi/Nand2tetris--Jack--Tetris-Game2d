@@ -4,8 +4,8 @@ function MainScene.new 0
     pop pointer 0
     push constant 15
     push constant 15
-    push constant 20
     push constant 10
+    push constant 20
     call Grid.new 4
     pop this 0
     push constant 4
@@ -85,6 +85,13 @@ function MainScene.draw 0
     pop pointer 0
     push this 0
     call Grid.draw 1
+    pop temp 0
+    push this 1
+    push constant 10
+    push constant 20
+    push constant 15
+    push constant 15
+    call Block.draw 5
     pop temp 0
     push constant 0
     return

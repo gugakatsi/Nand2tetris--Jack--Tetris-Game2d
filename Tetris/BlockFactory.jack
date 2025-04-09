@@ -1,0 +1,40 @@
+class BlockFactory {
+    field Array oTet;
+    field int oTetI;
+
+    field Array tTet;
+    field int tTetI;
+
+    field Array sTet;
+    field int sTetI;
+
+    field Array zTet;
+    field int zTetI;
+
+    field Array jTet;
+    field int jTetI;
+
+    field Array lTet;
+    field int lTetI;
+
+    constructor BlockFactory new() {
+        return this;
+    }
+
+    method void initMatrixes() {
+        // o
+        let oTet = Array.new(16);
+
+
+        return;
+    }
+
+    method void init() {
+        return;
+    }
+
+    method Array getBlockFor(int shapeIndex, int rotationIndex) {
+        return Array.new(1);
+    }
+    
+}
