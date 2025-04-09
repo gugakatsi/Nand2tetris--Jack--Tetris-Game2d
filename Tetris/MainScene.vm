@@ -1,31 +1,83 @@
 function MainScene.new 0
-    push constant 1
+    push constant 3
     call Memory.alloc 1
     pop pointer 0
     push constant 15
     push constant 15
-    push constant 10
     push constant 20
+    push constant 10
     call Grid.new 4
     pop this 0
+    push constant 4
+    call Array.new 1
+    pop this 2
+    push constant 0
+    push this 2
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 1
+    push this 2
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 2
+    push this 2
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 3
+    push this 2
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 0
+    push constant 0
+    push this 2
+    push constant 10
+    call Block.new 4
+    pop this 1
     push pointer 0
     return
 function MainScene.handleEvent 0
     push argument 0
     pop pointer 0
+    push argument 1
+    push constant 1
+    eq
+    not
+    if-goto MainScene_1
+    goto MainScene_0
+label MainScene_1
+label MainScene_0
     push constant 0
     return
 function MainScene.init 0
     push argument 0
     pop pointer 0
     push this 0
-    call Grid.simulateFullLines 1
+    call Grid.init 1
     pop temp 0
     push constant 0
     return
 function MainScene.update 0
     push argument 0
     pop pointer 0
+    push this 0
+    call Grid.update 1
+    pop temp 0
     push constant 0
     return
 function MainScene.draw 0

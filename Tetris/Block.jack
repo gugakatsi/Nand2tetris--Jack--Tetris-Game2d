@@ -1,13 +1,91 @@
 class Block {
-    field int currentLevel;
-    field int currentGameSpeed;
+    field int ox;
+    field int oy;
 
-    constructor Block new() {
+    field Array shapeCoords;
 
+    field int blockSize;
+
+    field int mappedShapeSize;
+    field int shapeSize;
+
+    field int shape;
+    field int mappedShape;
+
+    constructor Block new(int x, int y, Array s, int bSize) {
+        let ox = x;
+        let oy = y;
+
+        let shapeSize = 16;
+        let mappedShapeSize = 4;
+
+        let shape = s;
+        let shapeCoords = s; // FIXME
+        let blockSize = bSize;
+        
         return this;
     }
 
+    // shape, updated ox, oy
+    // return grid mapped shape
+    method Array mapShapeTo(Array s, int oox, int ooy) {
+        return Array.new(1);
+    }
+
+    method Array rotate(int index) {
+        return Array.new(1);
+    }
+
+    // 0 - bot
+    // 1 - right
+    // -1 - left
+    method Array move(int dir) {
+        return Array.new(1);
+    }
+
+    // TODO: shift down to top row on the grid 
+    // FIXME: we should track it in the grid
+    method Array drop() {
+        return Array.new(1);
+    }
+
+    // TODO: +2 instead of 1 jmp
+    method Array accelerate() {
+        return Array.new(1);
+    }
+
     method void init() {
+        return;
+    }
+
+    method void update() {
+        return;
+    }
+
+    method void draw(int gridWidth, int gridHeight, int offsetX, int offsetY) {
+        var int i, index, row, col, x1, y1, x2, y2;
+        let i = 0;
+
+        while (i < 1) {
+            let index = shapeCoords[i];
+
+            // Convert index → (row, col)
+            let row = index / gridWidth;
+            let col = index - (row * gridWidth); // mimic index % gridWidth
+
+            // Convert to screen position
+            let x1 = offsetX + col * 10; // blockSize = 10
+            let y1 = offsetY + row * 10;
+            let x2 = x1 + 10;
+            let y2 = y1 + 10;
+
+            // Draw the rectangle
+            do Screen.setColor(true);
+            do Screen.drawRectangle(x1, y1, x2, y2);
+
+            let i = i + 1;
+        }
+
         return;
     }
 

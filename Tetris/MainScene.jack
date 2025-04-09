@@ -1,27 +1,42 @@
 class MainScene {
     field Grid grid;
+    field Block currentBlock;
+
+    field Array currentBlockCoords;
 
     constructor MainScene new() {
-        let grid = Grid.new(15, 15, 10, 20);
+        let grid = Grid.new(15, 15, 20, 10);     
+
+        let currentBlockCoords = Array.new(4);
+        let currentBlockCoords[0] = 1;  
+        let currentBlockCoords[1] = 1;  
+        let currentBlockCoords[2] = 1;  
+        let currentBlockCoords[3] = 1;  
+        let currentBlock = Block.new(0, 0, currentBlockCoords, 10); // ----
+
         return this;
     }
 
     method void handleEvent(int eventType, int data) {
+        if (eventType = 1) {
+            // do grid.clearFullLines();
+        }
         return;
     }
 
     method void init() {
-        do grid.simulateFullLines();
+        do grid.init();
         return;
     }
 
     method void update() {
-        // do grid.update();
+        do grid.update(); // FIXME: not every tick, every land!!!
         return;
     }
 
     method void draw() {
         do grid.draw();
+        // do currentBlock.draw(20, 10, 15, 15);
         return;
     }
 

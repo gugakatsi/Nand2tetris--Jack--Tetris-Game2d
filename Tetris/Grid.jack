@@ -71,7 +71,6 @@ class Grid {
         return;
     }
 
-
     method void clearFullLines() {
         var int rowStart, rowEnd, lastPartialRow, isRwFull, totalMixedLines, isClear;
         let rowStart = 0;
@@ -220,20 +219,53 @@ class Grid {
         return; 
     }
 
-    method void lockPiece() {
+    // Add-s shape to the grid => maybe throws event
+    // blockShape -> direct coords (1's) of the current block (usually)
+    method void lockPiece(Array blockShape, int size) {
+        var int i;
+        let i = 0;
+
+        while (i < size) {
+            let gridArray[blockShape[i]] = 1; 
+            let i = i + 1;
+        }
+
         return;
     }
 
-    method void canPlacePiece() {
-        return;
+    // blockShape -> direct coords (1's) of the current block (already mapped on grid coords)
+    // size = 4 always (block 4x4)
+    method int canPlacePiece(Array blockShape, int size) {
+        var int i, canPlace;
+        let i = 0;
+        let canPlace = 0;
+
+        while ((i < size) & (canPlace = 0)) {
+            if (gridArray[blockShape[i]] = 1) {
+                let canPlace = -1;
+            }
+
+            let i = i + 1;
+        }
+
+        return canPlace;
     }
 
-    method void collidesWithGridPiece() {
-        return;
-    }
+    // 0 -> Yes -1 -> No
+    // blockShape -> direct coords (1's) of the current block (already mapped on grid coords)
+    method int collidesWithRockBottom(Array blockShape, int size) {
+        var int i, collides;
+        let i = 0;
+        let collides = -1;
 
-    method void collidesWithRockBottom() {
-        return;
+        while (i < size) {
+            if (blockShape[i] > (gridArraySize - 1)) {
+                let collides = 0;
+            }
+            let i = i + 1;
+        }
+
+        return collides;
     }
 
     method void drawBorder() {

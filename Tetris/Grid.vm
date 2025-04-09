@@ -523,25 +523,118 @@ label Grid_28
 label Grid_29
     push constant 0
     return
-function Grid.lockPiece 0
+function Grid.lockPiece 1
     push argument 0
     pop pointer 0
+    push constant 0
+    pop local 0
+label Grid_30
+    push local 0
+    push argument 2
+    lt
+    not
+    if-goto Grid_31
+    push local 0
+    push argument 1
+    add
+    pop pointer 1
+    push that 0
+    push this 5
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push local 0
+    push constant 1
+    add
+    pop local 0
+    goto Grid_30
+label Grid_31
     push constant 0
     return
-function Grid.canPlacePiece 0
+function Grid.canPlacePiece 2
     push argument 0
     pop pointer 0
     push constant 0
+    pop local 0
+    push constant 0
+    pop local 1
+label Grid_32
+    push local 0
+    push argument 2
+    lt
+    push local 1
+    push constant 0
+    eq
+    and
+    not
+    if-goto Grid_33
+    push local 0
+    push argument 1
+    add
+    pop pointer 1
+    push that 0
+    push this 5
+    add
+    pop pointer 1
+    push that 0
+    push constant 1
+    eq
+    not
+    if-goto Grid_35
+    push constant 1
+    neg
+    pop local 1
+    goto Grid_34
+label Grid_35
+label Grid_34
+    push local 0
+    push constant 1
+    add
+    pop local 0
+    goto Grid_32
+label Grid_33
+    push local 1
     return
-function Grid.collidesWithGridPiece 0
+function Grid.collidesWithRockBottom 2
     push argument 0
     pop pointer 0
     push constant 0
-    return
-function Grid.collidesWithRockBottom 0
-    push argument 0
-    pop pointer 0
+    pop local 0
+    push constant 1
+    neg
+    pop local 1
+label Grid_36
+    push local 0
+    push argument 2
+    lt
+    not
+    if-goto Grid_37
+    push local 0
+    push argument 1
+    add
+    pop pointer 1
+    push that 0
+    push this 4
+    push constant 1
+    sub
+    gt
+    not
+    if-goto Grid_39
     push constant 0
+    pop local 1
+    goto Grid_38
+label Grid_39
+label Grid_38
+    push local 0
+    push constant 1
+    add
+    pop local 0
+    goto Grid_36
+label Grid_37
+    push local 1
     return
 function Grid.drawBorder 5
     push argument 0
@@ -617,20 +710,20 @@ function Grid.drawGrid 10
     pop local 0
     push constant 0
     pop local 1
-label Grid_30
+label Grid_40
     push local 0
     push this 3
     lt
     not
-    if-goto Grid_31
+    if-goto Grid_41
     push constant 0
     pop local 1
-label Grid_32
+label Grid_42
     push local 1
     push this 2
     lt
     not
-    if-goto Grid_33
+    if-goto Grid_43
     push local 0
     push this 2
     call Math.multiply 2
@@ -645,7 +738,7 @@ label Grid_32
     push constant 1
     eq
     not
-    if-goto Grid_35
+    if-goto Grid_45
     push local 1
     push this 6
     call Math.multiply 2
@@ -676,21 +769,21 @@ label Grid_32
     push local 6
     call Screen.drawRectangle 4
     pop temp 0
-    goto Grid_34
-label Grid_35
-label Grid_34
+    goto Grid_44
+label Grid_45
+label Grid_44
     push local 1
     push constant 1
     add
     pop local 1
-    goto Grid_32
-label Grid_33
+    goto Grid_42
+label Grid_43
     push local 0
     push constant 1
     add
     pop local 0
-    goto Grid_30
-label Grid_31
+    goto Grid_40
+label Grid_41
     push constant 0
     return
 function Grid.update 0
