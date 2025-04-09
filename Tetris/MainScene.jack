@@ -9,9 +9,9 @@ class MainScene {
 
         let currentBlockCoords = Array.new(4);
         let currentBlockCoords[0] = 1;  
-        let currentBlockCoords[1] = 1;  
-        let currentBlockCoords[2] = 1;  
-        let currentBlockCoords[3] = 1;  
+        let currentBlockCoords[1] = 2;  
+        let currentBlockCoords[2] = 3;  
+        let currentBlockCoords[3] = 4;  
         let currentBlock = Block.new(0, 0, currentBlockCoords, 10); // ----
 
         return this;
@@ -36,7 +36,7 @@ class MainScene {
 
     method void draw() {
         do grid.draw();
-        do currentBlock.draw(10, 20, 0, 0);
+        do currentBlock.draw(10, 20, 15, 15);
         return;
     }
 

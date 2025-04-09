@@ -65,7 +65,7 @@ function Block.draw 8
     pop local 0
 label Block_0
     push local 0
-    push constant 1
+    push constant 4
     lt
     not
     if-goto Block_1
@@ -85,17 +85,17 @@ label Block_0
     call Math.multiply 2
     sub
     pop local 3
-    push argument 3
     push local 3
-    add
     push constant 10
     call Math.multiply 2
+    push argument 3
+    add
     pop local 4
-    push argument 4
     push local 2
-    add
     push constant 10
     call Math.multiply 2
+    push argument 4
+    add
     pop local 5
     push local 4
     push constant 10

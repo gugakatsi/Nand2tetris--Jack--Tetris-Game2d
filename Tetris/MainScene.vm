@@ -22,7 +22,7 @@ function MainScene.new 0
     push constant 1
     push this 2
     add
-    push constant 1
+    push constant 2
     pop temp 0
     pop pointer 1
     push temp 0
@@ -30,7 +30,7 @@ function MainScene.new 0
     push constant 2
     push this 2
     add
-    push constant 1
+    push constant 3
     pop temp 0
     pop pointer 1
     push temp 0
@@ -38,7 +38,7 @@ function MainScene.new 0
     push constant 3
     push this 2
     add
-    push constant 1
+    push constant 4
     pop temp 0
     pop pointer 1
     push temp 0

@@ -1,14 +1,26 @@
 class BagRandom {
-    field int currentLevel;
-    field int currentGameSpeed;
+    field Array bag;
+    field int index;
 
     constructor BagRandom new() {
+        let bag = Array.new(7);
+        let index = 0;
 
+        do shuffle();
+        
         return this;
     }
 
     method void init() {
         return;
+    }
+
+    method void shuffle() {
+        return;
+    }
+
+    method int getNext() {
+        return 1;
     }
 
 }

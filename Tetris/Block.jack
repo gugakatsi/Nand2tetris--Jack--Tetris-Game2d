@@ -74,8 +74,8 @@ class Block {
             let col = index - (row * gridWidth); // mimic index % gridWidth
 
             // Convert to screen position
-            let x1 = offsetX + col * 10; // blockSize = 10
-            let y1 = offsetY + row * 10;
+            let x1 = (col * 10) + (offsetX); // blockSize = 10
+            let y1 = (row * 10) + (offsetY);
             let x2 = x1 + 10;
             let y2 = y1 + 10;
 
@@ -86,7 +86,7 @@ class Block {
             let i = i + 1;
         }
 
-        return;
+         return;
     }
 
 }
