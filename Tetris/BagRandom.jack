@@ -1,26 +1,62 @@
 class BagRandom {
-    field Array bag;
-    field int index;
+    field Array bag;  // Array of 7 integers (0 to 6)
+    field int index;  // Current index in the bag
 
     constructor BagRandom new() {
         let bag = Array.new(7);
         let index = 0;
 
-        do shuffle();
-        
+        // Initial shuffle with default seed (e.g., 123)
+        do shuffleWithSeed(123);
         return this;
     }
 
-    method void init() {
+    // Re-initialize with a custom tick-based seed
+    method void initWithTick(int tick) {
+        let index = 0;
+        do shuffleWithSeed(tick);
+        return;
+    }
+    
+    // Shuffle the bag using a tick-based pseudo-random seed
+    method void shuffleWithSeed(int seed) {
+        var int i, j, temp;
+        let i = 0;
+
+        // Fill bag with 0–6
+        while (i < 7) {
+            let bag[i] = i;
+            let i = i + 1;
+        }
+
+        // Fisher-Yates Shuffle with seed-based random index
+        let i = 6;
+        while (i > 0) {
+            // j = pseudo-random % (i + 1)
+            let j = ((seed * (i + 1) + 137) - ((seed * (i + 1) + 137) / (i + 1)) * (i + 1));
+
+            // Swap bag[i] and bag[j]
+            let temp = bag[i];
+            let bag[i] = bag[j];
+            let bag[j] = temp;
+
+            let i = i - 1;
+        }
+
+        let index = 0;
         return;
     }
 
-    method void shuffle() {
-        return;
-    }
+    // Get the next tetromino type (0–6), reseed when exhausted
+    method int getNext(int tick) {
+        var int value;
+        let value = bag[index];
+        let index = index + 1;
 
-    method int getNext() {
-        return 1;
-    }
+        if (index = 7) {
+            do shuffleWithSeed(tick); // reseed with current tick
+        }
 
+        return value;
+    }
 }

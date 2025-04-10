@@ -8,22 +8,139 @@ function BagRandom.new 0
     push constant 0
     pop this 1
     push pointer 0
-    call BagRandom.shuffle 1
+    push constant 123
+    call BagRandom.shuffleWithSeed 2
     pop temp 0
     push pointer 0
     return
-function BagRandom.init 0
+function BagRandom.initWithTick 0
     push argument 0
     pop pointer 0
     push constant 0
+    pop this 1
+    push pointer 0
+    push argument 1
+    call BagRandom.shuffleWithSeed 2
+    pop temp 0
+    push constant 0
     return
-function BagRandom.shuffle 0
+function BagRandom.shuffleWithSeed 3
     push argument 0
     pop pointer 0
     push constant 0
-    return
-function BagRandom.getNext 0
-    push argument 0
-    pop pointer 0
+    pop local 0
+label BagRandom_0
+    push local 0
+    push constant 7
+    lt
+    not
+    if-goto BagRandom_1
+    push local 0
+    push this 0
+    add
+    push local 0
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push local 0
     push constant 1
+    add
+    pop local 0
+    goto BagRandom_0
+label BagRandom_1
+    push constant 6
+    pop local 0
+label BagRandom_2
+    push local 0
+    push constant 0
+    gt
+    not
+    if-goto BagRandom_3
+    push argument 1
+    push local 0
+    push constant 1
+    add
+    call Math.multiply 2
+    push constant 137
+    add
+    push argument 1
+    push local 0
+    push constant 1
+    add
+    call Math.multiply 2
+    push constant 137
+    add
+    push local 0
+    push constant 1
+    add
+    call Math.divide 2
+    sub
+    push local 0
+    push constant 1
+    add
+    call Math.multiply 2
+    pop local 1
+    push local 0
+    push this 0
+    add
+    pop pointer 1
+    push that 0
+    pop local 2
+    push local 0
+    push this 0
+    add
+    push local 1
+    push this 0
+    add
+    pop pointer 1
+    push that 0
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push local 1
+    push this 0
+    add
+    push local 2
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push local 0
+    push constant 1
+    sub
+    pop local 0
+    goto BagRandom_2
+label BagRandom_3
+    push constant 0
+    pop this 1
+    push constant 0
+    return
+function BagRandom.getNext 1
+    push argument 0
+    pop pointer 0
+    push this 1
+    push this 0
+    add
+    pop pointer 1
+    push that 0
+    pop local 0
+    push this 1
+    push constant 1
+    add
+    pop this 1
+    push this 1
+    push constant 7
+    eq
+    not
+    if-goto BagRandom_5
+    push pointer 0
+    push argument 1
+    call BagRandom.shuffleWithSeed 2
+    pop temp 0
+    goto BagRandom_4
+label BagRandom_5
+label BagRandom_4
+    push local 0
     return

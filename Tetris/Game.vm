@@ -1,5 +1,5 @@
 function Game.new 0
-    push constant 10
+    push constant 9
     call Memory.alloc 1
     pop pointer 0
     push constant 4
@@ -12,7 +12,7 @@ function Game.new 0
     call String.appendChar 2
     push constant 78
     call String.appendChar 2
-    pop this 5
+    pop this 4
     push constant 5
     call String.new 1
     push constant 82
@@ -25,25 +25,23 @@ function Game.new 0
     call String.appendChar 2
     push constant 89
     call String.appendChar 2
+    pop this 5
+    push this 4
     pop this 6
-    push this 5
-    pop this 7
     call EventEmitter.new 0
     pop this 0
     call InputHandler.new 0
     pop this 1
-    call BagRandom.new 0
-    pop this 2
     call MainScene.new 0
-    pop this 3
+    pop this 2
     call RetryScene.new 0
-    pop this 4
+    pop this 3
     push this 0
-    push this 3
+    push this 2
     call EventEmitter.injectMainSceneSub 2
     pop temp 0
     push this 0
-    push this 4
+    push this 3
     call EventEmitter.injectRetrySceneSub 2
     pop temp 0
     push this 0
@@ -55,9 +53,9 @@ function Game.new 0
     call EventEmitter.injectInputHandlerSub 2
     pop temp 0
     push constant 0
-    pop this 8
+    pop this 7
     push constant 15000
-    pop this 9
+    pop this 8
     push pointer 0
     return
 function Game.dispose 0
@@ -110,12 +108,9 @@ function Game.init 0
     call InputHandler.init 1
     pop temp 0
     push this 2
-    call BagRandom.init 1
-    pop temp 0
-    push this 3
     call MainScene.init 1
     pop temp 0
-    push this 4
+    push this 3
     call RetryScene.init 1
     pop temp 0
     push constant 0
@@ -126,17 +121,17 @@ function Game.update 0
     push this 1
     call InputHandler.update 1
     pop temp 0
-    push this 3
+    push this 2
     call MainScene.update 1
     pop temp 0
-    push this 7
-    push this 5
+    push this 6
+    push this 4
     eq
     not
     if-goto Game_5
     goto Game_4
 label Game_5
-    push this 4
+    push this 3
     call RetryScene.update 1
     pop temp 0
 label Game_4
@@ -145,17 +140,17 @@ label Game_4
 function Game.draw 0
     push argument 0
     pop pointer 0
-    push this 3
+    push this 2
     call MainScene.draw 1
     pop temp 0
-    push this 7
-    push this 5
+    push this 6
+    push this 4
     eq
     not
     if-goto Game_7
     goto Game_6
 label Game_7
-    push this 4
+    push this 3
     call RetryScene.draw 1
     pop temp 0
 label Game_6
@@ -170,7 +165,7 @@ label Game_8
     not
     if-goto Game_9
     push pointer 0
-    push this 9
+    push this 8
     call Game.wait 2
     pop temp 0
     push pointer 0
@@ -179,10 +174,10 @@ label Game_8
     push pointer 0
     call Game.draw 1
     pop temp 0
-    push this 8
+    push this 7
     push constant 1
     add
-    pop this 8
+    pop this 7
     goto Game_8
 label Game_9
     push constant 0

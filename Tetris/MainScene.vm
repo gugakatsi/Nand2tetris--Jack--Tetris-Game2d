@@ -1,5 +1,5 @@
 function MainScene.new 0
-    push constant 5
+    push constant 6
     call Memory.alloc 1
     pop pointer 0
     push constant 15
@@ -9,30 +9,34 @@ function MainScene.new 0
     call Grid.new 4
     pop this 0
     call BlockFactory.new 0
-    pop this 1
-    push this 1
-    push constant 6
-    push constant 3
-    call BlockFactory.getBlockFor 3
     pop this 2
-    push constant 0
-    push constant 0
+    call BagRandom.new 0
+    pop this 1
     push this 2
+    push this 1
+    push constant 123
+    call BagRandom.getNext 2
+    push constant 0
+    call BlockFactory.getBlockFor 3
+    pop this 3
+    push constant 0
+    push constant 0
+    push this 3
     push constant 10
     call Block.new 4
-    pop this 3
-    push this 3
+    pop this 4
+    push this 4
     push constant 3
     push constant 10
     push constant 20
     call Block.mapShapeTo 4
-    pop this 4
-    push this 3
+    pop this 5
     push this 4
+    push this 5
     call Block.setMappedShape 2
     pop temp 0
     push pointer 0
-    push this 4
+    push this 5
     push constant 4
     call MainScene.printArray 3
     pop temp 0
@@ -99,13 +103,13 @@ function MainScene.update 2
     push this 0
     call Grid.update 1
     pop temp 0
-    push this 3
+    push this 4
     push constant 0
     eq
     not
     not
     if-goto MainScene_5
-    push this 3
+    push this 4
     push constant 1
     neg
     push constant 10
@@ -121,26 +125,26 @@ function MainScene.update 2
     eq
     not
     if-goto MainScene_7
-    push this 3
+    push this 4
     push constant 10
     push constant 20
     push constant 15
     push constant 15
     call Block.clearDraw 5
     pop temp 0
-    push this 3
+    push this 4
     push local 1
     call Block.setMappedShape 2
     pop temp 0
     goto MainScene_6
 label MainScene_7
     push this 0
-    push this 3
+    push this 4
     call Block.getMappedShape 1
     push constant 4
     call Grid.lockPiece 3
     pop temp 0
-    push this 3
+    push this 4
     push constant 10
     push constant 20
     push constant 15
@@ -148,7 +152,7 @@ label MainScene_7
     call Block.clearDraw 5
     pop temp 0
     push constant 0
-    pop this 3
+    pop this 4
 label MainScene_6
     goto MainScene_4
 label MainScene_5
@@ -161,13 +165,13 @@ function MainScene.draw 0
     push this 0
     call Grid.draw 1
     pop temp 0
-    push this 3
+    push this 4
     push constant 0
     eq
     not
     not
     if-goto MainScene_9
-    push this 3
+    push this 4
     push constant 10
     push constant 20
     push constant 15

@@ -3,8 +3,6 @@ class Game {
     field EventEmitter eventEmitter;
     field InputHandler inputHandler;
 
-    field BagRandom bagRandom;
-
     field MainScene mainScene;
     field RetryScene retryScene;
 
@@ -24,8 +22,6 @@ class Game {
         let eventEmitter = EventEmitter.new();
         let inputHandler = InputHandler.new();
         
-        let bagRandom = BagRandom.new();
-
         let mainScene = MainScene.new();
         let retryScene = RetryScene.new();
 
@@ -68,8 +64,6 @@ class Game {
     method void init() {
         do eventEmitter.init();
         do inputHandler.init();
-
-        do bagRandom.init();
 
         do mainScene.init();
         do retryScene.init();
