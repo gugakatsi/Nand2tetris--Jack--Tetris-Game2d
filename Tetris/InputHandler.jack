@@ -32,7 +32,7 @@ class InputHandler {
         let key = Keyboard.keyPressed(); // Assumes getKey() returns 0 if no key is pressed.
         if (~(key = 0)) {
             // Pass the key code to the game's processInput method.
-            do eventEmitter.emit(1, 1);
+            do eventEmitter.emit(0, key);
             // Wait until the key is released to prevent repeated inputs.
             while (~(Keyboard.keyPressed() = 0)) {
                 // Busy-wait: do nothing until the key is released.
@@ -41,3 +41,4 @@ class InputHandler {
         return;
     }
 }
+

@@ -6,21 +6,28 @@
         field Array currentBlockShape;
         field Block currentBlock;
         field Array currentBlockCoords;
+        field int blockIndex;
+        field int blockRotationIndex;
+
+        field Array playerActionQueue;
+        field Array playerActionQueueIndex;
 
         constructor MainScene new() {
             let grid = Grid.new(15, 15, 10, 20);  
             let blockFactory = BlockFactory.new();
             let bagRandom = BagRandom.new();   
 
-            let currentBlockShape = blockFactory.getBlockFor(bagRandom.getNext(123), 0);
-            let currentBlock = Block.new(0, 0, currentBlockShape, 10); 
-
-            let currentBlockCoords = currentBlock.mapShapeTo(3, 10, 20);
-            do currentBlock.setMappedShape(currentBlockCoords);
+            do initPlayerActionQueue();
+            do spawnBlock(123);
 
             do printArray(currentBlockCoords, 4);
 
             return this;
+        }
+
+        method void initPlayerActionQueue() {
+            let playerActionQueue = Array.new(10);
+            let playerActionQueueIndex = 0;
         }
 
         method void printArray(Array arr, int size) {
@@ -38,9 +45,56 @@
         }
 
         method void handleEvent(int eventType, int data) {
-            if (eventType = 1) {
-                // do grid.clearFullLines();
+            // Keyboard events
+            if (eventType = 0) {
+                if (data = 130) { // LEFT
+                    let playerActionQueue[playerActionQueueIndex] = -1;
+                    let playerActionQueueIndex = playerActionQueueIndex + 1;
+                }
+
+                if (data = 132) { // RIGHT
+                    let playerActionQueue[playerActionQueueIndex] = 1;
+                    let playerActionQueueIndex = playerActionQueueIndex + 1;
+                }
+
+                if (data = 131) { // UP - rotate
+                    let playerActionQueue[playerActionQueueIndex] = 2;
+                    let playerActionQueueIndex = playerActionQueueIndex + 1;
+                }
+
+                if (data = 32) { // SPACE - drop
+                    let playerActionQueue[playerActionQueueIndex] = 3;
+                    let playerActionQueueIndex = playerActionQueueIndex + 1;
+                }
             }
+
+            if (eventType = 5) {
+                if (data = 0) { // Block landed
+                    do grid.clearFullLines();
+                }
+
+                if (data = 1) { // Score maybe...
+
+                }
+            }
+
+            return;
+        }
+
+        method void spawnBlock(int tick) {
+            let rotationIndex = 0;
+            let blockIndex = bagRandom.getNext(tick);
+
+            let currentBlockShape = blockFactory.getBlockFor(blockIndex, 0);
+            let currentBlock = Block.new(0, 0, currentBlockShape, 10); 
+            let currentBlockCoords = currentBlock.mapShapeTo(3, 10, 20);
+            do currentBlock.setMappedShape(currentBlockCoords);
+            return;
+        }
+
+        method void despawnBlock() {
+            let currentBlockShape = null; // FIXME: sure?
+            let currentBlock = null;
             return;
         }
 
@@ -51,23 +105,50 @@
 
         // FIXME: PASS Tick to updates
         method void update() {
-            var int canPlace;
+            var int pi, canPlace, pAction, blockDidLand;
             var Array nextMove;
 
-            do grid.update(); // FIXME: not every tick, every land!!!
-
-            // TEST BLOCK
             if (~(currentBlock = null)) {
-                let nextMove = currentBlock.move(-1, 10);
-                let canPlace = grid.canPlacePiece(nextMove, 4);
-                if (canPlace = 0) {
-                    do currentBlock.clearDraw(10, 20, 15, 15);
-                    do currentBlock.setMappedShape(nextMove);
-                } else {
-                    do grid.lockPiece(currentBlock.getMappedShape(), 4);
-                    do currentBlock.clearDraw(10, 20, 15, 15);
-                    let currentBlock = null;
+                let pi = 0;
+                while (pi < playerActionQueueIndex) {
+                    let pAction = playerActionQueue[pi];
+                    if ((pAction = 1) | (pAction = -1)) {
+                        let nextMove = currentBlock.move(pAction, 10);
+                        let canPlace = grid.canPlacePiece(nextMove, 4);
+                    
+                        if (canPlace = 0) {
+                            do currentBlock.clearDraw(10, 20, 15, 15);
+                            do currentBlock.setMappedShape(nextMove);
+                        } else {
+                            // TODO: throe event emiitter event: block landed
+                            do grid.lockPiece(currentBlock.getMappedShape(), 4);
+                            do currentBlock.clearDraw(10, 20, 15, 15);
+                            do despawnBlock();
+                            do spawnBlock();
+                        }
+                    }
+
+                    if (pAction = 2) {
+                        // let rotationIndex = rotationIndex + 1;
+                        // if (rotationIndex > 3) {
+                        //     let rotationIndex = 0;
+                        // }
+                        // currentBlock.setShape(blockFactory.getBlockFor(blockIndex, rotationIndex));
+                        // let nextMove = currentBlock.mapShapeTo(currentBlock.getMappedShapeOffset, 10, 20);
+                        // let canPlace = grid.canPlacePiece(nextMove, 4);
+                        // if (canPlace) {
+                        //     currentBlock.setMappedShape(nextMove);
+                        // }
+                    }
+
+                    if (pAction = 3) {
+                        // TODO: DROP 
+                    }
+
+                    let pi = pi + 1;       
                 }
+                // rest act index
+                let playerActionQueueIndex = 0;
             }
 
             return;
@@ -79,7 +160,7 @@
             if (~(currentBlock = null)) {
                 do currentBlock.draw(10, 20, 15, 15);
             }
-
+        
             return;
         }
 

@@ -32,6 +32,10 @@ class Block {
         return mappedShape;
     }
 
+    method int getMappedShapeOffset() {
+        return 0;
+    }
+
     // shape, updated ox, oy
     // return grid mapped shape
     method Array mapShapeTo(int gridPos, int gridW, int gridH) {

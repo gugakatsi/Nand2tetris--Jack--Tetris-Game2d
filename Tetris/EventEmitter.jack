@@ -1,4 +1,8 @@
 // EventEmitter.jack
+
+// 0 - Keyboard event
+// 1 - Scene event
+// 2 - Game event
 class EventEmitter {
     field int subscriberCount;
     // Hardcoded cause jack doesn't support inheritance
