@@ -28,6 +28,10 @@ class Block {
         return;
     }
 
+    method Array getMappedShape() {
+        return mappedShape;
+    }
+
     // shape, updated ox, oy
     // return grid mapped shape
     method Array mapShapeTo(int gridPos, int gridW, int gridH) {
@@ -38,21 +42,21 @@ class Block {
         let i = 0;
         let virtualRow = 0;
         let virtualCol = 0;
-
+        
         let mShape = Array.new(mappedShapeSize);
 
         while ((i < shapeSize) & (mShapeIndex < mappedShapeSize)) {
-            if (virtualCol = 4) {
-                let virtualCol = 0;
-                let virtualRow = virtualRow + 1;
-            }    
-
             if (shape[i] = 1) {
                 let mShape[mShapeIndex] = ((gridPos) + (virtualRow * gridW) + (virtualCol));
                 let mShapeIndex = mShapeIndex + 1;
             }
 
             let virtualCol = virtualCol + 1;
+            if (virtualCol = 4) {
+                let virtualCol = 0;
+                let virtualRow = virtualRow + 1;
+            }
+
             let i = i + 1;
         }
 
@@ -127,6 +131,37 @@ class Block {
 
     method void update() {
         return;
+    }
+
+    method void clearDraw(int gridWidth, int gridHeight, int offsetX, int offsetY) {
+        var int i, index, row, col, x1, y1, x2, y2;
+        let i = 0;
+
+        while (i < mappedShapeSize) {
+            let index = mappedShape[i];
+
+            // do Output.printString("P:");
+            // do Output.printInt(mappedShape[i]);
+            // do Output.println();
+
+            // Convert index → (row, col)
+            let row = index / gridWidth;
+            let col = index - (row * gridWidth); // mimic index % gridWidth
+
+            // Convert to screen position
+            let x1 = (col * 10) + (offsetX); // blockSize = 10
+            let y1 = (row * 10) + (offsetY);
+            let x2 = x1 + 10;
+            let y2 = y1 + 10;
+
+            // Draw the rectangle
+            do Screen.setColor(false);
+            do Screen.drawRectangle(x1, y1, x2, y2);
+
+            let i = i + 1;
+        }
+
+         return;
     }
 
     method void draw(int gridWidth, int gridHeight, int offsetX, int offsetY) {

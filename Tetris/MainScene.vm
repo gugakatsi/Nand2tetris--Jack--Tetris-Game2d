@@ -11,8 +11,8 @@ function MainScene.new 0
     call BlockFactory.new 0
     pop this 1
     push this 1
-    push constant 0
-    push constant 0
+    push constant 6
+    push constant 3
     call BlockFactory.getBlockFor 3
     pop this 2
     push constant 0
@@ -32,6 +32,45 @@ function MainScene.new 0
     call Block.setMappedShape 2
     pop temp 0
     push pointer 0
+    push this 4
+    push constant 4
+    call MainScene.printArray 3
+    pop temp 0
+    push pointer 0
+    return
+function MainScene.printArray 1
+    push argument 0
+    pop pointer 0
+    push constant 0
+    pop local 0
+label MainScene_0
+    push local 0
+    push argument 2
+    lt
+    not
+    if-goto MainScene_1
+    push local 0
+    push argument 1
+    add
+    pop pointer 1
+    push that 0
+    call Output.printInt 1
+    pop temp 0
+    push constant 1
+    call String.new 1
+    push constant 32
+    call String.appendChar 2
+    call Output.printString 1
+    pop temp 0
+    push local 0
+    push constant 1
+    add
+    pop local 0
+    goto MainScene_0
+label MainScene_1
+    call Output.println 0
+    pop temp 0
+    push constant 0
     return
 function MainScene.handleEvent 0
     push argument 0
@@ -40,10 +79,10 @@ function MainScene.handleEvent 0
     push constant 1
     eq
     not
-    if-goto MainScene_1
-    goto MainScene_0
-label MainScene_1
-label MainScene_0
+    if-goto MainScene_3
+    goto MainScene_2
+label MainScene_3
+label MainScene_2
     push constant 0
     return
 function MainScene.init 0
@@ -54,12 +93,65 @@ function MainScene.init 0
     pop temp 0
     push constant 0
     return
-function MainScene.update 0
+function MainScene.update 2
     push argument 0
     pop pointer 0
     push this 0
     call Grid.update 1
     pop temp 0
+    push this 3
+    push constant 0
+    eq
+    not
+    not
+    if-goto MainScene_5
+    push this 3
+    push constant 0
+    push constant 10
+    call Block.move 3
+    pop local 1
+    push this 0
+    push local 1
+    push constant 4
+    call Grid.canPlacePiece 3
+    pop local 0
+    push local 0
+    push constant 0
+    eq
+    not
+    if-goto MainScene_7
+    push this 3
+    push constant 10
+    push constant 20
+    push constant 15
+    push constant 15
+    call Block.clearDraw 5
+    pop temp 0
+    push this 3
+    push local 1
+    call Block.setMappedShape 2
+    pop temp 0
+    goto MainScene_6
+label MainScene_7
+    push this 0
+    push this 3
+    call Block.getMappedShape 1
+    push constant 4
+    call Grid.lockPiece 3
+    pop temp 0
+    push this 3
+    push constant 10
+    push constant 20
+    push constant 15
+    push constant 15
+    call Block.clearDraw 5
+    pop temp 0
+    push constant 0
+    pop this 3
+label MainScene_6
+    goto MainScene_4
+label MainScene_5
+label MainScene_4
     push constant 0
     return
 function MainScene.draw 0
@@ -69,11 +161,20 @@ function MainScene.draw 0
     call Grid.draw 1
     pop temp 0
     push this 3
+    push constant 0
+    eq
+    not
+    not
+    if-goto MainScene_9
+    push this 3
     push constant 10
     push constant 20
     push constant 15
     push constant 15
     call Block.draw 5
     pop temp 0
+    goto MainScene_8
+label MainScene_9
+label MainScene_8
     push constant 0
     return

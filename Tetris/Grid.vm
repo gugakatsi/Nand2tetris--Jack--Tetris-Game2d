@@ -26,9 +26,6 @@ function Grid.new 0
     call Grid.simulateFullLines 1
     pop temp 0
     push pointer 0
-    call Grid.clearFullLines 1
-    pop temp 0
-    push pointer 0
     return
 function Grid.dipose 0
     push argument 0
@@ -789,9 +786,6 @@ label Grid_41
 function Grid.update 0
     push argument 0
     pop pointer 0
-    push pointer 0
-    call Grid.clearFullLines 1
-    pop temp 0
     push constant 0
     return
 function Grid.draw 0

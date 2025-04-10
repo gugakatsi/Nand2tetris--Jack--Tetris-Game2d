@@ -1,9 +1,9 @@
 function BlockFactory.new 0
-    push constant 15
+    push constant 33
     call Memory.alloc 1
     pop pointer 0
     push constant 16
-    pop this 14
+    pop this 32
     push pointer 0
     call BlockFactory.initTypes 1
     pop temp 0
@@ -16,25 +16,25 @@ function BlockFactory.initTypes 0
     push argument 0
     pop pointer 0
     push constant 0
-    pop this 1
+    pop this 4
     push constant 1
-    pop this 3
+    pop this 6
     push constant 2
-    pop this 5
-    push constant 3
-    pop this 7
-    push constant 4
-    pop this 9
-    push constant 5
     pop this 11
+    push constant 3
+    pop this 16
+    push constant 4
+    pop this 21
+    push constant 5
+    pop this 26
     push constant 6
-    pop this 13
+    pop this 31
     push constant 0
     return
 function BlockFactory.initMatrixes 0
     push argument 0
     pop pointer 0
-    push this 14
+    push this 32
     call Array.new 1
     pop this 0
     push pointer 0
@@ -74,6 +74,966 @@ function BlockFactory.initMatrixes 0
     pop pointer 1
     push temp 0
     pop that 0
+    push this 32
+    call Array.new 1
+    pop this 1
+    push pointer 0
+    push this 1
+    push constant 0
+    call BlockFactory.fillArrValuesWith 3
+    pop temp 0
+    push constant 2
+    push this 1
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 6
+    push this 1
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 10
+    push this 1
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 14
+    push this 1
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push this 32
+    call Array.new 1
+    pop this 2
+    push pointer 0
+    push this 2
+    push constant 0
+    call BlockFactory.fillArrValuesWith 3
+    pop temp 0
+    push constant 8
+    push this 2
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 9
+    push this 2
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 10
+    push this 2
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 11
+    push this 2
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push this 32
+    call Array.new 1
+    pop this 3
+    push pointer 0
+    push this 3
+    push constant 0
+    call BlockFactory.fillArrValuesWith 3
+    pop temp 0
+    push constant 2
+    push this 3
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 6
+    push this 3
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 10
+    push this 3
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 14
+    push this 3
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push this 32
+    call Array.new 1
+    pop this 5
+    push pointer 0
+    push this 5
+    push constant 0
+    call BlockFactory.fillArrValuesWith 3
+    pop temp 0
+    push constant 0
+    push this 5
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 1
+    push this 5
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 4
+    push this 5
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 5
+    push this 5
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push this 32
+    call Array.new 1
+    pop this 7
+    push pointer 0
+    push this 7
+    push constant 0
+    call BlockFactory.fillArrValuesWith 3
+    pop temp 0
+    push constant 1
+    push this 7
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 4
+    push this 7
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 5
+    push this 7
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 6
+    push this 7
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push this 32
+    call Array.new 1
+    pop this 8
+    push pointer 0
+    push this 8
+    push constant 0
+    call BlockFactory.fillArrValuesWith 3
+    pop temp 0
+    push constant 1
+    push this 8
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 5
+    push this 8
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 6
+    push this 8
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 9
+    push this 8
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push this 32
+    call Array.new 1
+    pop this 9
+    push pointer 0
+    push this 9
+    push constant 0
+    call BlockFactory.fillArrValuesWith 3
+    pop temp 0
+    push constant 4
+    push this 9
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 5
+    push this 9
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 6
+    push this 9
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 9
+    push this 9
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push this 32
+    call Array.new 1
+    pop this 10
+    push pointer 0
+    push this 10
+    push constant 0
+    call BlockFactory.fillArrValuesWith 3
+    pop temp 0
+    push constant 1
+    push this 10
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 4
+    push this 10
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 5
+    push this 10
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 9
+    push this 10
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push this 32
+    call Array.new 1
+    pop this 12
+    push pointer 0
+    push this 12
+    push constant 0
+    call BlockFactory.fillArrValuesWith 3
+    pop temp 0
+    push constant 1
+    push this 12
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 2
+    push this 12
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 4
+    push this 12
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 5
+    push this 12
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push this 32
+    call Array.new 1
+    pop this 13
+    push pointer 0
+    push this 13
+    push constant 0
+    call BlockFactory.fillArrValuesWith 3
+    pop temp 0
+    push constant 1
+    push this 13
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 5
+    push this 13
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 6
+    push this 13
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 10
+    push this 13
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push this 32
+    call Array.new 1
+    pop this 14
+    push pointer 0
+    push this 14
+    push constant 0
+    call BlockFactory.fillArrValuesWith 3
+    pop temp 0
+    push constant 5
+    push this 14
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 6
+    push this 14
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 8
+    push this 14
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 9
+    push this 14
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push this 32
+    call Array.new 1
+    pop this 15
+    push pointer 0
+    push this 15
+    push constant 0
+    call BlockFactory.fillArrValuesWith 3
+    pop temp 0
+    push constant 0
+    push this 15
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 4
+    push this 15
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 5
+    push this 15
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 9
+    push this 15
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push this 32
+    call Array.new 1
+    pop this 17
+    push pointer 0
+    push this 17
+    push constant 0
+    call BlockFactory.fillArrValuesWith 3
+    pop temp 0
+    push constant 0
+    push this 17
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 1
+    push this 17
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 5
+    push this 17
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 6
+    push this 17
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push this 32
+    call Array.new 1
+    pop this 18
+    push pointer 0
+    push this 18
+    push constant 0
+    call BlockFactory.fillArrValuesWith 3
+    pop temp 0
+    push constant 2
+    push this 18
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 5
+    push this 18
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 6
+    push this 18
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 9
+    push this 18
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push this 32
+    call Array.new 1
+    pop this 19
+    push pointer 0
+    push this 19
+    push constant 0
+    call BlockFactory.fillArrValuesWith 3
+    pop temp 0
+    push constant 4
+    push this 19
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 5
+    push this 19
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 9
+    push this 19
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 10
+    push this 19
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push this 32
+    call Array.new 1
+    pop this 20
+    push pointer 0
+    push this 20
+    push constant 0
+    call BlockFactory.fillArrValuesWith 3
+    pop temp 0
+    push constant 1
+    push this 20
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 4
+    push this 20
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 5
+    push this 20
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 8
+    push this 20
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push this 32
+    call Array.new 1
+    pop this 22
+    push pointer 0
+    push this 22
+    push constant 0
+    call BlockFactory.fillArrValuesWith 3
+    pop temp 0
+    push constant 0
+    push this 22
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 4
+    push this 22
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 5
+    push this 22
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 6
+    push this 22
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push this 32
+    call Array.new 1
+    pop this 23
+    push pointer 0
+    push this 23
+    push constant 0
+    call BlockFactory.fillArrValuesWith 3
+    pop temp 0
+    push constant 1
+    push this 23
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 2
+    push this 23
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 5
+    push this 23
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 9
+    push this 23
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push this 32
+    call Array.new 1
+    pop this 24
+    push pointer 0
+    push this 24
+    push constant 0
+    call BlockFactory.fillArrValuesWith 3
+    pop temp 0
+    push constant 4
+    push this 24
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 5
+    push this 24
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 6
+    push this 24
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 10
+    push this 24
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push this 32
+    call Array.new 1
+    pop this 25
+    push pointer 0
+    push this 25
+    push constant 0
+    call BlockFactory.fillArrValuesWith 3
+    pop temp 0
+    push constant 1
+    push this 25
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 5
+    push this 25
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 8
+    push this 25
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 9
+    push this 25
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push this 32
+    call Array.new 1
+    pop this 27
+    push pointer 0
+    push this 27
+    push constant 0
+    call BlockFactory.fillArrValuesWith 3
+    pop temp 0
+    push constant 2
+    push this 27
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 4
+    push this 27
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 5
+    push this 27
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 6
+    push this 27
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push this 32
+    call Array.new 1
+    pop this 28
+    push pointer 0
+    push this 28
+    push constant 0
+    call BlockFactory.fillArrValuesWith 3
+    pop temp 0
+    push constant 1
+    push this 28
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 5
+    push this 28
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 9
+    push this 28
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 100
+    push this 28
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push this 32
+    call Array.new 1
+    pop this 29
+    push pointer 0
+    push this 29
+    push constant 0
+    call BlockFactory.fillArrValuesWith 3
+    pop temp 0
+    push constant 4
+    push this 29
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 5
+    push this 29
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 6
+    push this 29
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 8
+    push this 29
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push this 32
+    call Array.new 1
+    pop this 30
+    push pointer 0
+    push this 30
+    push constant 0
+    call BlockFactory.fillArrValuesWith 3
+    pop temp 0
+    push constant 0
+    push this 30
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 1
+    push this 30
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 5
+    push this 30
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push constant 9
+    push this 30
+    add
+    push constant 1
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
     push constant 0
     return
 function BlockFactory.fillArrValuesWith 1
@@ -83,7 +1043,7 @@ function BlockFactory.fillArrValuesWith 1
     pop local 0
 label BlockFactory_0
     push local 0
-    push this 14
+    push this 32
     lt
     not
     if-goto BlockFactory_1
@@ -112,15 +1072,341 @@ function BlockFactory.getBlockFor 0
     push argument 0
     pop pointer 0
     push argument 1
-    push constant 0
+    push this 4
     eq
     not
     if-goto BlockFactory_3
+    push argument 2
+    push constant 0
+    eq
+    not
+    if-goto BlockFactory_5
     push this 0
     return
+    goto BlockFactory_4
+label BlockFactory_5
+label BlockFactory_4
+    push argument 2
+    push constant 1
+    eq
+    not
+    if-goto BlockFactory_7
+    push this 1
+    return
+    goto BlockFactory_6
+label BlockFactory_7
+label BlockFactory_6
+    push argument 2
+    push constant 2
+    eq
+    not
+    if-goto BlockFactory_9
+    push this 2
+    return
+    goto BlockFactory_8
+label BlockFactory_9
+label BlockFactory_8
+    push argument 2
+    push constant 3
+    eq
+    not
+    if-goto BlockFactory_11
+    push this 3
+    return
+    goto BlockFactory_10
+label BlockFactory_11
+label BlockFactory_10
     goto BlockFactory_2
 label BlockFactory_3
 label BlockFactory_2
+    push argument 1
+    push this 6
+    eq
+    not
+    if-goto BlockFactory_13
+    push argument 2
+    push constant 0
+    eq
+    not
+    if-goto BlockFactory_15
+    push this 5
+    return
+    goto BlockFactory_14
+label BlockFactory_15
+label BlockFactory_14
+    push argument 2
+    push constant 1
+    eq
+    not
+    if-goto BlockFactory_17
+    push this 5
+    return
+    goto BlockFactory_16
+label BlockFactory_17
+label BlockFactory_16
+    push argument 2
+    push constant 2
+    eq
+    not
+    if-goto BlockFactory_19
+    push this 5
+    return
+    goto BlockFactory_18
+label BlockFactory_19
+label BlockFactory_18
+    push argument 2
+    push constant 3
+    eq
+    not
+    if-goto BlockFactory_21
+    push this 5
+    return
+    goto BlockFactory_20
+label BlockFactory_21
+label BlockFactory_20
+    goto BlockFactory_12
+label BlockFactory_13
+label BlockFactory_12
+    push argument 1
+    push this 11
+    eq
+    not
+    if-goto BlockFactory_23
+    push argument 2
+    push constant 0
+    eq
+    not
+    if-goto BlockFactory_25
+    push this 7
+    return
+    goto BlockFactory_24
+label BlockFactory_25
+label BlockFactory_24
+    push argument 2
+    push constant 1
+    eq
+    not
+    if-goto BlockFactory_27
+    push this 8
+    return
+    goto BlockFactory_26
+label BlockFactory_27
+label BlockFactory_26
+    push argument 2
+    push constant 2
+    eq
+    not
+    if-goto BlockFactory_29
+    push this 9
+    return
+    goto BlockFactory_28
+label BlockFactory_29
+label BlockFactory_28
+    push argument 2
+    push constant 3
+    eq
+    not
+    if-goto BlockFactory_31
+    push this 10
+    return
+    goto BlockFactory_30
+label BlockFactory_31
+label BlockFactory_30
+    goto BlockFactory_22
+label BlockFactory_23
+label BlockFactory_22
+    push argument 1
+    push this 16
+    eq
+    not
+    if-goto BlockFactory_33
+    push argument 2
+    push constant 0
+    eq
+    not
+    if-goto BlockFactory_35
+    push this 12
+    return
+    goto BlockFactory_34
+label BlockFactory_35
+label BlockFactory_34
+    push argument 2
+    push constant 1
+    eq
+    not
+    if-goto BlockFactory_37
+    push this 13
+    return
+    goto BlockFactory_36
+label BlockFactory_37
+label BlockFactory_36
+    push argument 2
+    push constant 2
+    eq
+    not
+    if-goto BlockFactory_39
+    push this 14
+    return
+    goto BlockFactory_38
+label BlockFactory_39
+label BlockFactory_38
+    push argument 2
+    push constant 3
+    eq
+    not
+    if-goto BlockFactory_41
+    push this 15
+    return
+    goto BlockFactory_40
+label BlockFactory_41
+label BlockFactory_40
+    goto BlockFactory_32
+label BlockFactory_33
+label BlockFactory_32
+    push argument 1
+    push this 21
+    eq
+    not
+    if-goto BlockFactory_43
+    push argument 2
+    push constant 0
+    eq
+    not
+    if-goto BlockFactory_45
+    push this 17
+    return
+    goto BlockFactory_44
+label BlockFactory_45
+label BlockFactory_44
+    push argument 2
+    push constant 1
+    eq
+    not
+    if-goto BlockFactory_47
+    push this 18
+    return
+    goto BlockFactory_46
+label BlockFactory_47
+label BlockFactory_46
+    push argument 2
+    push constant 2
+    eq
+    not
+    if-goto BlockFactory_49
+    push this 19
+    return
+    goto BlockFactory_48
+label BlockFactory_49
+label BlockFactory_48
+    push argument 2
+    push constant 3
+    eq
+    not
+    if-goto BlockFactory_51
+    push this 20
+    return
+    goto BlockFactory_50
+label BlockFactory_51
+label BlockFactory_50
+    goto BlockFactory_42
+label BlockFactory_43
+label BlockFactory_42
+    push argument 1
+    push this 26
+    eq
+    not
+    if-goto BlockFactory_53
+    push argument 2
+    push constant 0
+    eq
+    not
+    if-goto BlockFactory_55
+    push this 22
+    return
+    goto BlockFactory_54
+label BlockFactory_55
+label BlockFactory_54
+    push argument 2
+    push constant 1
+    eq
+    not
+    if-goto BlockFactory_57
+    push this 23
+    return
+    goto BlockFactory_56
+label BlockFactory_57
+label BlockFactory_56
+    push argument 2
+    push constant 2
+    eq
+    not
+    if-goto BlockFactory_59
+    push this 24
+    return
+    goto BlockFactory_58
+label BlockFactory_59
+label BlockFactory_58
+    push argument 2
+    push constant 3
+    eq
+    not
+    if-goto BlockFactory_61
+    push this 25
+    return
+    goto BlockFactory_60
+label BlockFactory_61
+label BlockFactory_60
+    goto BlockFactory_52
+label BlockFactory_53
+label BlockFactory_52
+    push argument 1
+    push this 31
+    eq
+    not
+    if-goto BlockFactory_63
+    push argument 2
+    push constant 0
+    eq
+    not
+    if-goto BlockFactory_65
+    push this 27
+    return
+    goto BlockFactory_64
+label BlockFactory_65
+label BlockFactory_64
+    push argument 2
+    push constant 1
+    eq
+    not
+    if-goto BlockFactory_67
+    push this 28
+    return
+    goto BlockFactory_66
+label BlockFactory_67
+label BlockFactory_66
+    push argument 2
+    push constant 2
+    eq
+    not
+    if-goto BlockFactory_69
+    push this 29
+    return
+    goto BlockFactory_68
+label BlockFactory_69
+label BlockFactory_68
+    push argument 2
+    push constant 3
+    eq
+    not
+    if-goto BlockFactory_71
+    push this 30
+    return
+    goto BlockFactory_70
+label BlockFactory_71
+label BlockFactory_70
+    goto BlockFactory_62
+label BlockFactory_63
+label BlockFactory_62
     push constant 1
     call Array.new 1
     return

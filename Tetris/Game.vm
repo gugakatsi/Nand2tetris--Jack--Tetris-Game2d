@@ -56,7 +56,7 @@ function Game.new 0
     pop temp 0
     push constant 0
     pop this 8
-    push constant 500
+    push constant 15000
     pop this 9
     push pointer 0
     return

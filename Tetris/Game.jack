@@ -36,7 +36,7 @@ class Game {
         do eventEmitter.injectInputHandlerSub(inputHandler);
         
         let tick = 0;
-        let delay = 500;
+        let delay = 15000;
 
         return this;
     }

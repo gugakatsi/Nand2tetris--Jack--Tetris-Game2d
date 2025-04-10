@@ -1,4 +1,4 @@
-class MainScene {
+    class MainScene {
     field Grid grid;
 
     field BlockFactory blockFactory;
@@ -11,13 +11,29 @@ class MainScene {
         let grid = Grid.new(15, 15, 10, 20);  
         let blockFactory = BlockFactory.new();   
 
-        let currentBlockShape = blockFactory.getBlockFor(0, 0);
+        let currentBlockShape = blockFactory.getBlockFor(6, 3);
         let currentBlock = Block.new(0, 0, currentBlockShape, 10); 
 
         let currentBlockCoords = currentBlock.mapShapeTo(3, 10, 20);
         do currentBlock.setMappedShape(currentBlockCoords);
 
+        do printArray(currentBlockCoords, 4);
+
         return this;
+    }
+
+    method void printArray(Array arr, int size) {
+        var int i;
+        let i = 0;
+
+        while (i < size) {
+            do Output.printInt(arr[i]);
+            do Output.printString(" ");
+            let i = i + 1;
+        }
+
+        do Output.println(); // new line after printing all values
+        return;
     }
 
     method void handleEvent(int eventType, int data) {
@@ -33,13 +49,35 @@ class MainScene {
     }
 
     method void update() {
+        var int canPlace;
+        var Array nextMove;
+
         do grid.update(); // FIXME: not every tick, every land!!!
+
+        // TEST BLOCK
+        if (~(currentBlock = null)) {
+            let nextMove = currentBlock.move(0, 10);
+            let canPlace = grid.canPlacePiece(nextMove, 4);
+            if (canPlace = 0) {
+                do currentBlock.clearDraw(10, 20, 15, 15);
+                do currentBlock.setMappedShape(nextMove);
+            } else {
+                do grid.lockPiece(currentBlock.getMappedShape(), 4);
+                do currentBlock.clearDraw(10, 20, 15, 15);
+                let currentBlock = null;
+            }
+        }
+
         return;
     }
 
     method void draw() {
         do grid.draw();
-        do currentBlock.draw(10, 20, 15, 15);
+        
+        if (~(currentBlock = null)) {
+            do currentBlock.draw(10, 20, 15, 15);
+        }
+
         return;
     }
 
