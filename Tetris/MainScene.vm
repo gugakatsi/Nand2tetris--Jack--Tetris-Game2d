@@ -106,7 +106,8 @@ function MainScene.update 2
     not
     if-goto MainScene_5
     push this 3
-    push constant 0
+    push constant 1
+    neg
     push constant 10
     call Block.move 3
     pop local 1

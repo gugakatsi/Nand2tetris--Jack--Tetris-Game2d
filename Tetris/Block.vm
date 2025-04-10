@@ -114,14 +114,30 @@ function Block.rotate 0
     push constant 1
     call Array.new 1
     return
-function Block.move 5
+function Block.getColByIndex 0
+    push argument 0
+    pop pointer 0
+    push argument 1
+    push argument 2
+    push argument 3
+    call Math.multiply 2
+    sub
+    return
+function Block.getRowByIndex 0
+    push argument 0
+    pop pointer 0
+    push argument 1
+    push argument 2
+    call Math.divide 2
+    return
+function Block.move 7
     push argument 0
     pop pointer 0
     push constant 0
     pop local 0
     push this 3
     call Array.new 1
-    pop local 4
+    pop local 6
 label Block_6
     push local 0
     push this 3
@@ -160,36 +176,6 @@ label Block_8
     add
     pop pointer 1
     push that 0
-    push argument 2
-    call Math.divide 2
-    pop local 2
-    push local 0
-    push this 6
-    add
-    pop pointer 1
-    push that 0
-    push local 2
-    push argument 2
-    call Math.multiply 2
-    sub
-    pop local 3
-    push local 3
-    push argument 2
-    eq
-    push constant 1
-    sub
-    not
-    if-goto Block_13
-    push this 6
-    return
-    goto Block_12
-label Block_13
-label Block_12
-    push local 0
-    push this 6
-    add
-    pop pointer 1
-    push that 0
     push constant 1
     add
     pop local 1
@@ -201,35 +187,7 @@ label Block_10
     neg
     eq
     not
-    if-goto Block_15
-    push local 0
-    push this 6
-    add
-    pop pointer 1
-    push that 0
-    push argument 2
-    call Math.divide 2
-    pop local 2
-    push local 0
-    push this 6
-    add
-    pop pointer 1
-    push that 0
-    push local 2
-    push argument 2
-    call Math.multiply 2
-    sub
-    pop local 3
-    push local 3
-    push constant 0
-    eq
-    not
-    if-goto Block_17
-    push this 6
-    return
-    goto Block_16
-label Block_17
-label Block_16
+    if-goto Block_13
     push local 0
     push this 6
     add
@@ -238,11 +196,49 @@ label Block_16
     push constant 1
     sub
     pop local 1
+    goto Block_12
+label Block_13
+label Block_12
+    push argument 1
+    push constant 1
+    eq
+    push argument 1
+    push constant 1
+    neg
+    eq
+    or
+    not
+    if-goto Block_15
+    push pointer 0
+    push local 0
+    push this 6
+    add
+    pop pointer 1
+    push that 0
+    push argument 2
+    call Block.getRowByIndex 3
+    pop local 4
+    push pointer 0
+    push local 1
+    push argument 2
+    call Block.getRowByIndex 3
+    pop local 5
+    push local 4
+    push local 5
+    eq
+    not
+    not
+    if-goto Block_17
+    push this 6
+    return
+    goto Block_16
+label Block_17
+label Block_16
     goto Block_14
 label Block_15
 label Block_14
     push local 0
-    push local 4
+    push local 6
     add
     push local 1
     pop temp 0
@@ -255,7 +251,7 @@ label Block_14
     pop local 0
     goto Block_6
 label Block_7
-    push local 4
+    push local 6
     return
 function Block.shiftTo 0
     push argument 0

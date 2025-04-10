@@ -42,7 +42,7 @@ class Block {
         let i = 0;
         let virtualRow = 0;
         let virtualCol = 0;
-        
+
         let mShape = Array.new(mappedShapeSize);
 
         while ((i < shapeSize) & (mShapeIndex < mappedShapeSize)) {
@@ -67,11 +67,19 @@ class Block {
         return Array.new(1);
     }
 
+    method int getColByIndex(int index, int row, int gridWidth) {
+        return (index - (row * gridWidth)); // mimic index % gridWidth
+    }
+
+    method int getRowByIndex(int index, int gridWidth) {
+        return (index / gridWidth);
+    }
+
     // 0 - bot
     // 1 - right\
     // -1 - left
     method Array move(int dir, int gridW) {
-        var int i, newPos, row, col;
+        var int i, newPos, row, col, currentRow, updatedRow;
         var Array movedShape;
 
         let i = 0;
@@ -85,21 +93,19 @@ class Block {
             }
 
             if (dir = 1) {
-                let row = mappedShape[i] / gridW;
-                let col = mappedShape[i] - (row * gridW);
-                if (col = gridW - 1) {
-                    return mappedShape; 
-                }
                 let newPos = mappedShape[i] + 1;
             }
 
             if (dir = -1) {
-                let row = mappedShape[i] / gridW;
-                let col = mappedShape[i] - (row * gridW);
-                if (col = 0) {
-                    return mappedShape; 
-                }
                 let newPos = mappedShape[i] - 1;
+            }
+
+            if ((dir = 1) | (dir = -1)) {
+                let currentRow = getRowByIndex(mappedShape[i], gridW);
+                let updatedRow = getRowByIndex(newPos, gridW);
+                if (~(currentRow = updatedRow)) {
+                    return mappedShape;
+                }
             }
 
             let movedShape[i] = newPos;

@@ -56,7 +56,7 @@
 
         // TEST BLOCK
         if (~(currentBlock = null)) {
-            let nextMove = currentBlock.move(0, 10);
+            let nextMove = currentBlock.move(-1, 10);
             let canPlace = grid.canPlacePiece(nextMove, 4);
             if (canPlace = 0) {
                 do currentBlock.clearDraw(10, 20, 15, 15);
