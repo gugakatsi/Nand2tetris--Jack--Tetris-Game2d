@@ -28,6 +28,13 @@
         method void initPlayerActionQueue() {
             let playerActionQueue = Array.new(10);
             let playerActionQueueIndex = 0;
+            return;
+        }
+
+        method void addToPlayerActionQ(int action) {
+            let playerActionQueue[playerActionQueueIndex] = action;
+            let playerActionQueueIndex = playerActionQueueIndex + 1;
+            return;
         }
 
         method void printArray(Array arr, int size) {
@@ -45,26 +52,25 @@
         }
 
         method void handleEvent(int eventType, int data) {
+            do Output.printString("EVENT RECEIVED");
+            do Output.println();
+            
             // Keyboard events
             if (eventType = 0) {
                 if (data = 130) { // LEFT
-                    let playerActionQueue[playerActionQueueIndex] = -1;
-                    let playerActionQueueIndex = playerActionQueueIndex + 1;
+                    do addToPlayerActionQ(-1);
                 }
 
                 if (data = 132) { // RIGHT
-                    let playerActionQueue[playerActionQueueIndex] = 1;
-                    let playerActionQueueIndex = playerActionQueueIndex + 1;
+                    do addToPlayerActionQ(1);
                 }
 
                 if (data = 131) { // UP - rotate
-                    let playerActionQueue[playerActionQueueIndex] = 2;
-                    let playerActionQueueIndex = playerActionQueueIndex + 1;
+                    do addToPlayerActionQ(2);
                 }
 
                 if (data = 32) { // SPACE - drop
-                    let playerActionQueue[playerActionQueueIndex] = 3;
-                    let playerActionQueueIndex = playerActionQueueIndex + 1;
+                    do addToPlayerActionQ(3);
                 }
             }
 
@@ -82,7 +88,7 @@
         }
 
         method void spawnBlock(int tick) {
-            let rotationIndex = 0;
+            let blockRotationIndex = 0;
             let blockIndex = bagRandom.getNext(tick);
 
             let currentBlockShape = blockFactory.getBlockFor(blockIndex, 0);
@@ -104,15 +110,19 @@
         }
 
         // FIXME: PASS Tick to updates
-        method void update() {
+        method void update(int tick) {
             var int pi, canPlace, pAction, blockDidLand;
             var Array nextMove;
 
             if (~(currentBlock = null)) {
+                // ADD MOVE DOWN EVERY TICK
+                do addToPlayerActionQ(0);
+
+                // 
                 let pi = 0;
                 while (pi < playerActionQueueIndex) {
                     let pAction = playerActionQueue[pi];
-                    if ((pAction = 1) | (pAction = -1)) {
+                    if ((pAction = 1) | (pAction = -1) | (pAction = 0)) {
                         let nextMove = currentBlock.move(pAction, 10);
                         let canPlace = grid.canPlacePiece(nextMove, 4);
                     
@@ -124,21 +134,21 @@
                             do grid.lockPiece(currentBlock.getMappedShape(), 4);
                             do currentBlock.clearDraw(10, 20, 15, 15);
                             do despawnBlock();
-                            do spawnBlock();
+                            do spawnBlock(tick);
                         }
                     }
 
                     if (pAction = 2) {
-                        // let rotationIndex = rotationIndex + 1;
-                        // if (rotationIndex > 3) {
-                        //     let rotationIndex = 0;
-                        // }
-                        // currentBlock.setShape(blockFactory.getBlockFor(blockIndex, rotationIndex));
-                        // let nextMove = currentBlock.mapShapeTo(currentBlock.getMappedShapeOffset, 10, 20);
-                        // let canPlace = grid.canPlacePiece(nextMove, 4);
-                        // if (canPlace) {
-                        //     currentBlock.setMappedShape(nextMove);
-                        // }
+                        let blockRotationIndex = blockRotationIndex + 1;
+                        if (blockRotationIndex > 3) {
+                            let blockRotationIndex = 0;
+                        }
+                        do currentBlock.setShape(blockFactory.getBlockFor(blockIndex, blockRotationIndex));
+                        let nextMove = currentBlock.mapShapeTo(currentBlock.getMappedShapeOffset(), 10, 20);
+                        let canPlace = grid.canPlacePiece(nextMove, 4);
+                        if (canPlace) {
+                            do currentBlock.setMappedShape(nextMove);
+                        }
                     }
 
                     if (pAction = 3) {

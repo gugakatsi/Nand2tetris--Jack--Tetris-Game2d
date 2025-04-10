@@ -28,6 +28,15 @@ class Block {
         return;
     }
 
+    method void setShape(Array s) {
+        let shape = s;
+        return;
+    }
+    
+    method Array getShape() {
+        return shape;
+    }
+
     method Array getMappedShape() {
         return mappedShape;
     }

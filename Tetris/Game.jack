@@ -78,11 +78,12 @@ class Game {
         do inputHandler.update();
 
         // FIXME
-        do mainScene.update();
+        do mainScene.update(tick);
 
 
         // Update scenes
         if (currentScene = SCENE_MAIN) {
+            
         } else {
             do retryScene.update();
         }

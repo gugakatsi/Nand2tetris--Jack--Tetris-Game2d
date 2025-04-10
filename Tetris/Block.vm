@@ -23,10 +23,27 @@ function Block.setMappedShape 0
     pop this 6
     push constant 0
     return
+function Block.setShape 0
+    push argument 0
+    pop pointer 0
+    push argument 1
+    pop this 5
+    push constant 0
+    return
+function Block.getShape 0
+    push argument 0
+    pop pointer 0
+    push this 5
+    return
 function Block.getMappedShape 0
     push argument 0
     pop pointer 0
     push this 6
+    return
+function Block.getMappedShapeOffset 0
+    push argument 0
+    pop pointer 0
+    push constant 0
     return
 function Block.mapShapeTo 5
     push argument 0

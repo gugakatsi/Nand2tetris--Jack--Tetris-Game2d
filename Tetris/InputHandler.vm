@@ -41,8 +41,8 @@ function InputHandler.update 1
     not
     if-goto InputHandler_1
     push this 0
-    push constant 1
-    push constant 1
+    push constant 0
+    push local 0
     call EventEmitter.emit 3
     pop temp 0
 label InputHandler_2
