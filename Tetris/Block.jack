@@ -2,8 +2,6 @@ class Block {
     field int ox;
     field int oy;
 
-    field Array shapeCoords;
-
     field int blockSize;
 
     field int mappedShapeSize;
@@ -20,7 +18,6 @@ class Block {
         let mappedShapeSize = 4;
 
         let shape = s;
-        let shapeCoords = s; // FIXME
         let blockSize = bSize;
         
         return this;
@@ -28,8 +25,32 @@ class Block {
 
     // shape, updated ox, oy
     // return grid mapped shape
-    method Array mapShapeTo(Array s, int oox, int ooy) {
-        return Array.new(1);
+    method Array mapShapeTo(Array s, int gridPos, int gridW, int gridH) {
+        var int i, virtualRow, virtualCol, mShapeIndex;
+        let mShapeIndex = 0;
+        let i = 0;
+        let virtualRow = 0;
+        let virtualCol = 0;
+
+        var Array mShape;
+        let mShape = Array.new(mappedShapeSize);
+
+        while ((i < shapeSize) & (mShapeIndex < mappedShapeSize)) {
+            if (virtualCol = 4) {
+                let virtualCol = 0;
+                let virtualRow = virtualRow + 1;
+            }    
+
+            if (s[i] = 1) {
+                let mShape[mShapeIndex] = ((gridPos) + (virtualRow * gridW) + (virtualCol));
+                let mShapeIndex = mShapeIndex + 1;
+            }
+
+            let virtualCol = virtualCol + 1;
+            let i = i + 1;
+        }
+
+        return mShape;
     }
 
     method Array rotate(int index) {
@@ -37,9 +58,49 @@ class Block {
     }
 
     // 0 - bot
-    // 1 - right
+    // 1 - right\
     // -1 - left
-    method Array move(int dir) {
+    method Array move(int dir, int gridW) {
+        var int i, newPos, row, col;
+        let i = 0;
+
+        var Array movedShape;
+        let movedShape = Array.new(mappedShapeSize);
+
+        while (i < mappedShapeSize) {
+            let newPos = mappedShape[i];
+
+            if (dir = 0) {
+                let newPos = mappedShape[i] + gridW; 
+            }
+
+            if (dir = 1) {
+                let row = mappedShape[i] / gridW;
+                let col = mappedShape[i] - (row * gridW);
+                if (col = gridW - 1) {
+                    return mappedShape; 
+                }
+                let newPos = mappedShape[i] + 1;
+            }
+
+            if (dir = -1) {
+                let row = mappedShape[i] / gridW;
+                let col = mappedShape[i] - (row * gridW);
+                if (col = 0) {
+                    return mappedShape; 
+                }
+                let newPos = mappedShape[i] - 1;
+            }
+
+            let movedShape[i] = newPos;
+            let i = i + 1;
+        }
+
+        return movedShape;
+    }
+    
+    method Array shiftTo(int dir) {
+        // TODO: decouple move in this maybe
         return Array.new(1);
     }
 
@@ -67,7 +128,7 @@ class Block {
         let i = 0;
 
         while (i < 4) {
-            let index = shapeCoords[i];
+            let index = mappedShape[i];
 
             // Convert index → (row, col)
             let row = index / gridWidth;
