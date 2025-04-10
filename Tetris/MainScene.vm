@@ -1,5 +1,5 @@
 function MainScene.new 0
-    push constant 3
+    push constant 5
     call Memory.alloc 1
     pop pointer 0
     push constant 15
@@ -8,47 +8,29 @@ function MainScene.new 0
     push constant 20
     call Grid.new 4
     pop this 0
-    push constant 4
-    call Array.new 1
-    pop this 2
+    call BlockFactory.new 0
+    pop this 1
+    push this 1
     push constant 0
-    push this 2
-    add
-    push constant 1
-    pop temp 0
-    pop pointer 1
-    push temp 0
-    pop that 0
-    push constant 1
-    push this 2
-    add
-    push constant 2
-    pop temp 0
-    pop pointer 1
-    push temp 0
-    pop that 0
-    push constant 2
-    push this 2
-    add
-    push constant 3
-    pop temp 0
-    pop pointer 1
-    push temp 0
-    pop that 0
-    push constant 3
-    push this 2
-    add
-    push constant 4
-    pop temp 0
-    pop pointer 1
-    push temp 0
-    pop that 0
+    push constant 0
+    call BlockFactory.getBlockFor 3
+    pop this 2
     push constant 0
     push constant 0
     push this 2
     push constant 10
     call Block.new 4
-    pop this 1
+    pop this 3
+    push this 3
+    push constant 3
+    push constant 10
+    push constant 20
+    call Block.mapShapeTo 4
+    pop this 4
+    push this 3
+    push this 4
+    call Block.setMappedShape 2
+    pop temp 0
     push pointer 0
     return
 function MainScene.handleEvent 0
@@ -86,7 +68,7 @@ function MainScene.draw 0
     push this 0
     call Grid.draw 1
     pop temp 0
-    push this 1
+    push this 3
     push constant 10
     push constant 20
     push constant 15

@@ -8,7 +8,7 @@ class Block {
     field int shapeSize;
 
     field int shape;
-    field int mappedShape;
+    field Array mappedShape;
 
     constructor Block new(int x, int y, Array s, int bSize) {
         let ox = x;
@@ -23,16 +23,22 @@ class Block {
         return this;
     }
 
+    method void setMappedShape(Array ms) {
+        let mappedShape = ms;
+        return;
+    }
+
     // shape, updated ox, oy
     // return grid mapped shape
-    method Array mapShapeTo(Array s, int gridPos, int gridW, int gridH) {
+    method Array mapShapeTo(int gridPos, int gridW, int gridH) {
+        var Array mShape;
         var int i, virtualRow, virtualCol, mShapeIndex;
+
         let mShapeIndex = 0;
         let i = 0;
         let virtualRow = 0;
         let virtualCol = 0;
 
-        var Array mShape;
         let mShape = Array.new(mappedShapeSize);
 
         while ((i < shapeSize) & (mShapeIndex < mappedShapeSize)) {
@@ -41,7 +47,7 @@ class Block {
                 let virtualRow = virtualRow + 1;
             }    
 
-            if (s[i] = 1) {
+            if (shape[i] = 1) {
                 let mShape[mShapeIndex] = ((gridPos) + (virtualRow * gridW) + (virtualCol));
                 let mShapeIndex = mShapeIndex + 1;
             }
@@ -62,9 +68,9 @@ class Block {
     // -1 - left
     method Array move(int dir, int gridW) {
         var int i, newPos, row, col;
-        let i = 0;
-
         var Array movedShape;
+
+        let i = 0;
         let movedShape = Array.new(mappedShapeSize);
 
         while (i < mappedShapeSize) {
@@ -127,8 +133,12 @@ class Block {
         var int i, index, row, col, x1, y1, x2, y2;
         let i = 0;
 
-        while (i < 4) {
+        while (i < mappedShapeSize) {
             let index = mappedShape[i];
+
+            // do Output.printString("P:");
+            // do Output.printInt(mappedShape[i]);
+            // do Output.println();
 
             // Convert index → (row, col)
             let row = index / gridWidth;

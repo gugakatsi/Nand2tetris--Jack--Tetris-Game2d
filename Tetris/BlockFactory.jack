@@ -1,30 +1,67 @@
 class BlockFactory {
+    field Array iTet;
+    field int TET_TYPE_I;
+
     field Array oTet;
-    field int oTetI;
+    field int TET_TYPE_O;
 
     field Array tTet;
-    field int tTetI;
+    field int TET_TYPE_T;
 
     field Array sTet;
-    field int sTetI;
+    field int TET_TYPE_S;
 
     field Array zTet;
-    field int zTetI;
+    field int TET_TYPE_Z;
 
     field Array jTet;
-    field int jTetI;
+    field int TET_TYPE_J;
 
     field Array lTet;
-    field int lTetI;
+    field int TET_TYPE_L;
+
+    field int shapeSize;
 
     constructor BlockFactory new() {
+        let shapeSize = 16;
+
+        do initTypes();
+        do initMatrixes();
+
         return this;
     }
 
-    method void initMatrixes() {
-        // o
-        let oTet = Array.new(16);
+    method void initTypes() {
+        let TET_TYPE_I = 0;
+        let TET_TYPE_O = 1;
+        let TET_TYPE_T = 2;
+        let TET_TYPE_S = 3;
+        let TET_TYPE_Z = 4;
+        let TET_TYPE_J = 5;
+        let TET_TYPE_L = 6;
+        return;
+    }
 
+    method void initMatrixes() {
+        // o horizontal ----
+        let iTet = Array.new(shapeSize);
+        do fillArrValuesWith(iTet, 0);
+        let iTet[4] = 1;
+        let iTet[5] = 1;
+        let iTet[6] = 1;
+        let iTet[7] = 1;
+
+        return;
+    }
+
+    method void fillArrValuesWith(Array arr, int value) {
+        var int i;
+        let i = 0;
+
+        while (i < shapeSize) {
+            let arr[i] = 0;
+            let i = i + 1;
+        }
 
         return;
     }
@@ -32,9 +69,13 @@ class BlockFactory {
     method void init() {
         return;
     }
-
+    
     method Array getBlockFor(int shapeIndex, int rotationIndex) {
+        if (shapeIndex = 0) {
+            return iTet;
+        }
+
         return Array.new(1);
     }
-    
+
 }

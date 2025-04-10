@@ -1,18 +1,21 @@
 class MainScene {
     field Grid grid;
+
+    field BlockFactory blockFactory;
+    field Array currentBlockShape;
     field Block currentBlock;
 
     field Array currentBlockCoords;
 
     constructor MainScene new() {
-        let grid = Grid.new(15, 15, 10, 20);     
+        let grid = Grid.new(15, 15, 10, 20);  
+        let blockFactory = BlockFactory.new();   
 
-        let currentBlockCoords = Array.new(4);
-        let currentBlockCoords[0] = 1;  
-        let currentBlockCoords[1] = 2;  
-        let currentBlockCoords[2] = 3;  
-        let currentBlockCoords[3] = 4;  
-        let currentBlock = Block.new(0, 0, currentBlockCoords, 10); // ----
+        let currentBlockShape = blockFactory.getBlockFor(0, 0);
+        let currentBlock = Block.new(0, 0, currentBlockShape, 10); 
+
+        let currentBlockCoords = currentBlock.mapShapeTo(3, 10, 20);
+        do currentBlock.setMappedShape(currentBlockCoords);
 
         return this;
     }
