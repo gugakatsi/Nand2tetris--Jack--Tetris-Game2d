@@ -1,5 +1,5 @@
 function Game.new 0
-    push constant 9
+    push constant 10
     call Memory.alloc 1
     pop pointer 0
     push constant 4
@@ -54,7 +54,9 @@ function Game.new 0
     pop temp 0
     push constant 0
     pop this 7
-    push constant 15000
+    push constant 400
+    pop this 9
+    push constant 0
     pop this 8
     push pointer 0
     return
@@ -66,36 +68,9 @@ function Game.dispose 0
     pop temp 0
     push constant 0
     return
-function Game.wait 1
-    push argument 0
-    pop pointer 0
-    push constant 0
-    pop local 0
-label Game_0
-    push local 0
-    push argument 1
-    lt
-    not
-    if-goto Game_1
-    push local 0
-    push constant 1
-    add
-    pop local 0
-    goto Game_0
-label Game_1
-    push constant 0
-    return
 function Game.handleEvent 0
     push argument 0
     pop pointer 0
-    push argument 1
-    push constant 1
-    eq
-    not
-    if-goto Game_3
-    goto Game_2
-label Game_3
-label Game_2
     push constant 0
     return
 function Game.init 0
@@ -118,57 +93,68 @@ function Game.init 0
 function Game.update 0
     push argument 0
     pop pointer 0
-    push this 1
-    call InputHandler.update 1
-    pop temp 0
+    push this 7
+    push this 8
+    sub
+    push this 9
+    push constant 1
+    sub
+    gt
+    not
+    if-goto Game_1
     push this 2
     push this 7
-    call MainScene.update 2
+    call MainScene.tick 2
     pop temp 0
+    push this 7
+    pop this 8
+    goto Game_0
+label Game_1
+label Game_0
     push this 6
     push this 4
     eq
     not
-    if-goto Game_5
-    goto Game_4
-label Game_5
+    if-goto Game_3
+    push this 2
+    push this 7
+    call MainScene.update 2
+    pop temp 0
+    goto Game_2
+label Game_3
     push this 3
     call RetryScene.update 1
     pop temp 0
-label Game_4
+label Game_2
     push constant 0
     return
 function Game.draw 0
     push argument 0
     pop pointer 0
-    push this 2
-    call MainScene.draw 1
-    pop temp 0
     push this 6
     push this 4
     eq
     not
-    if-goto Game_7
-    goto Game_6
-label Game_7
+    if-goto Game_5
+    push this 2
+    call MainScene.draw 1
+    pop temp 0
+    goto Game_4
+label Game_5
     push this 3
     call RetryScene.draw 1
     pop temp 0
-label Game_6
+label Game_4
     push constant 0
     return
 function Game.run 0
     push argument 0
     pop pointer 0
-label Game_8
+label Game_6
     push constant 1
     neg
     not
-    if-goto Game_9
-    push pointer 0
-    push this 8
-    call Game.wait 2
-    pop temp 0
+    if-goto Game_7
     push pointer 0
     call Game.update 1
     pop temp 0
@@ -179,7 +165,7 @@ label Game_8
     push constant 1
     add
     pop this 7
-    goto Game_8
-label Game_9
+    goto Game_6
+label Game_7
     push constant 0
     return

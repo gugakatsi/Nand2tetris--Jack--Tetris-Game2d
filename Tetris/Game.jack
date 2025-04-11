@@ -11,7 +11,8 @@ class Game {
     field String currentScene;
 
     field int tick;
-    field int delay;
+    field int lastTock;
+    field int tickInterval;
 
     constructor Game new() {
         let SCENE_MAIN = "MAIN";
@@ -32,7 +33,8 @@ class Game {
         do eventEmitter.injectInputHandlerSub(inputHandler);
         
         let tick = 0;
-        let delay = 15000;
+        let tickInterval = 400; 
+        let lastTock = 0;
 
         return this;
     }
@@ -43,21 +45,7 @@ class Game {
         return;
     }
 
-    // FIXME: A simple busy-wait delay routine (since Hack doesn't have a built-in timer)
-    method void wait(int time) {
-        var int i;
-        let i = 0;
-        while (i < time) {
-            let i = i + 1;
-        }
-        return;
-    }
-
     method void handleEvent(int eventType, int data) {
-        if (eventType = 1) {
-            // do Screen.setColor(true);
-            // do Screen.drawRectangle(0, 0, 30, 30);
-        }
         return;
     }
 
@@ -73,17 +61,20 @@ class Game {
 
     method void update() {
         // Update game modules
+        // TICK
+        if ((tick - lastTock) > (tickInterval - 1)) {
+            do mainScene.tick(tick);
+            let lastTock = tick;
+        }
 
         // Poll for input first:
-        do inputHandler.update();
+        // do inputHandler.update();
 
         // FIXME
-        do mainScene.update(tick);
-
 
         // Update scenes
         if (currentScene = SCENE_MAIN) {
-            
+            do mainScene.update(tick);
         } else {
             do retryScene.update();
         }
@@ -92,10 +83,8 @@ class Game {
     }
 
     method void draw() {
-        do mainScene.draw();
-
         if (currentScene = SCENE_MAIN) {
-
+            do mainScene.draw();
         } else {
             do retryScene.draw();
         }
@@ -105,7 +94,6 @@ class Game {
 
     method void run() {
         while (true) {
-            do wait(delay);
             do update();
             do draw();
             let tick = tick + 1;

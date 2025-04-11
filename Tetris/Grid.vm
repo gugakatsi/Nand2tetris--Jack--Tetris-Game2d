@@ -633,6 +633,83 @@ label Grid_38
 label Grid_37
     push local 1
     return
+function Grid.drawGridLines 3
+    push argument 0
+    pop pointer 0
+    push constant 0
+    pop local 0
+label Grid_40
+    push local 0
+    push this 2
+    push constant 1
+    add
+    lt
+    not
+    if-goto Grid_41
+    push this 0
+    push local 0
+    push this 6
+    call Math.multiply 2
+    add
+    pop local 1
+    push constant 1
+    neg
+    call Screen.setColor 1
+    pop temp 0
+    push local 1
+    push this 1
+    push local 1
+    push this 1
+    push this 3
+    push this 6
+    call Math.multiply 2
+    add
+    call Screen.drawLine 4
+    pop temp 0
+    push local 0
+    push constant 1
+    add
+    pop local 0
+    goto Grid_40
+label Grid_41
+    push constant 0
+    pop local 0
+label Grid_42
+    push local 0
+    push this 3
+    push constant 1
+    add
+    lt
+    not
+    if-goto Grid_43
+    push this 1
+    push local 0
+    push this 6
+    call Math.multiply 2
+    add
+    pop local 2
+    push constant 1
+    neg
+    call Screen.setColor 1
+    pop temp 0
+    push this 0
+    push local 2
+    push this 0
+    push this 2
+    push this 6
+    call Math.multiply 2
+    add
+    push local 2
+    call Screen.drawLine 4
+    pop temp 0
+    push local 0
+    push constant 1
+    add
+    pop local 0
+    goto Grid_42
+label Grid_43
+    push constant 0
+    return
 function Grid.drawBorder 5
     push argument 0
     pop pointer 0
@@ -707,20 +784,20 @@ function Grid.drawGrid 10
     pop local 0
     push constant 0
     pop local 1
-label Grid_40
+label Grid_44
     push local 0
     push this 3
     lt
     not
-    if-goto Grid_41
+    if-goto Grid_45
     push constant 0
     pop local 1
-label Grid_42
+label Grid_46
     push local 1
     push this 2
     lt
     not
-    if-goto Grid_43
+    if-goto Grid_47
     push local 0
     push this 2
     call Math.multiply 2
@@ -735,7 +812,7 @@ label Grid_42
     push constant 1
     eq
     not
-    if-goto Grid_45
+    if-goto Grid_49
     push local 1
     push this 6
     call Math.multiply 2
@@ -766,21 +843,21 @@ label Grid_42
     push local 6
     call Screen.drawRectangle 4
     pop temp 0
-    goto Grid_44
-label Grid_45
-label Grid_44
+    goto Grid_48
+label Grid_49
+label Grid_48
     push local 1
     push constant 1
     add
     pop local 1
-    goto Grid_42
-label Grid_43
+    goto Grid_46
+label Grid_47
     push local 0
     push constant 1
     add
     pop local 0
-    goto Grid_40
-label Grid_41
+    goto Grid_44
+label Grid_45
     push constant 0
     return
 function Grid.update 0
@@ -791,6 +868,9 @@ function Grid.update 0
 function Grid.draw 0
     push argument 0
     pop pointer 0
+    push pointer 0
+    call Grid.drawGridLines 1
+    pop temp 0
     push pointer 0
     call Grid.drawGrid 1
     pop temp 0

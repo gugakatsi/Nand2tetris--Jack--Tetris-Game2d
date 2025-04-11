@@ -268,6 +268,32 @@ class Grid {
         return collides;
     }
 
+    // Draw gridlines
+    method void drawGridLines() {
+        var int i, px, py;
+        let i = 0;
+
+        // Vertical lines (columns)
+        while (i < (width + 1)) {
+            let px = (x + (i * blockSize));
+            do Screen.setColor(true);
+            do Screen.drawLine(px, y, px, (y + (height * blockSize)));
+            let i = i + 1;
+        }
+
+        let i = 0;
+
+        // Horizontal lines (rows)
+        while (i < (height + 1)) {
+            let py = (y + (i * blockSize));
+            do Screen.setColor(true);
+            do Screen.drawLine(x, py, (x + (width * blockSize)), py);
+            let i = i + 1;
+        }
+
+        return;
+    }
+
     method void drawBorder() {
         var int borderW, borderH, borderThick, gX, gY;
         let borderThick = 5;
@@ -332,6 +358,7 @@ class Grid {
     }
 
     method void draw() {
+        do drawGridLines();
         do drawGrid();
         do drawBorder(); // FIXME
         return;

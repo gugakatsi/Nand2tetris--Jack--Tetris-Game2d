@@ -10,7 +10,11 @@
         field int blockRotationIndex;
 
         field Array playerActionQueue;
-        field Array playerActionQueueIndex;
+        field int playerActionQueueIndex;
+
+        field int lastKey;
+        field int keyHoldTime;
+        field int debounceDelay;
 
         constructor MainScene new() {
             let grid = Grid.new(15, 15, 10, 20);  
@@ -20,18 +24,26 @@
             do initPlayerActionQueue();
             do spawnBlock(123);
 
-            do printArray(currentBlockCoords, 4);
+            do initPlayerActionQueue();
+
+            let lastKey = 0;
+            let keyHoldTime = 0;
+            let debounceDelay = 0;
 
             return this;
         }
 
         method void initPlayerActionQueue() {
-            let playerActionQueue = Array.new(10);
+            let playerActionQueue = Array.new(100);
             let playerActionQueueIndex = 0;
             return;
         }
 
         method void addToPlayerActionQ(int action) {
+            if (playerActionQueueIndex > 99) {
+                do Output.printString("OUT OF BOUNDS");
+                return;
+            }
             let playerActionQueue[playerActionQueueIndex] = action;
             let playerActionQueueIndex = playerActionQueueIndex + 1;
             return;
@@ -52,13 +64,11 @@
         }
 
         method void handleEvent(int eventType, int data) {
-            do Output.printString("EVENT RECEIVED");
-            do Output.println();
-            
             // Keyboard events
             if (eventType = 0) {
                 if (data = 130) { // LEFT
                     do addToPlayerActionQ(-1);
+                    // HERE PRINT DOESNT WORK
                 }
 
                 if (data = 132) { // RIGHT
@@ -109,23 +119,72 @@
             return;
         }
 
+        method void handleKeyInput(int key) {
+            if (key = 130) {
+                do addToPlayerActionQ(-1); // LEFT
+            }
+
+            if (key = 132) {
+                do addToPlayerActionQ(1);  // RIGHT
+            }
+
+            if (key = 131) {
+                do addToPlayerActionQ(2);  // ROTATE
+            }
+
+            if (key = 32) {
+                do addToPlayerActionQ(3);  // DROP
+            }
+
+            // do Output.printString("Action Queued: ");
+            // do Output.printInt(key);
+            // do Output.println();
+
+            return;
+        }
+
+        method void tick(int t) {
+            var int nextMove, canPlace;
+            do addToPlayerActionQ(0);
+            let nextMove = currentBlock.move(0, 10);
+            let canPlace = grid.canPlacePiece(nextMove, 4);
+
+            if (canPlace = 0) {
+                do currentBlock.clearDraw(10, 20, 15, 15);
+                do currentBlock.setMappedShape(nextMove);
+            } else {
+                // TODO: throe event emiitter event: block landed
+                do grid.lockPiece(currentBlock.getMappedShape(), 4);
+                do currentBlock.clearDraw(10, 20, 15, 15);
+                do despawnBlock();
+                do spawnBlock(t);
+            }
+            return;
+        }
+
         // FIXME: PASS Tick to updates
         method void update(int tick) {
-            var int pi, canPlace, pAction, blockDidLand;
+            var int pi, canPlace, pAction, blockDidLand, key;
             var Array nextMove;
 
-            if (~(currentBlock = null)) {
-                // ADD MOVE DOWN EVERY TICK
-                do addToPlayerActionQ(0);
+            let key = Keyboard.keyPressed();
+            if (~(key = 0)) {
+                do handleKeyInput(key);
 
-                // 
+                // Prevent holding input
+                while (~(Keyboard.keyPressed() = 0)) { }
+            }
+
+
+
+            if (~(currentBlock = null)) {
                 let pi = 0;
                 while (pi < playerActionQueueIndex) {
                     let pAction = playerActionQueue[pi];
                     if ((pAction = 1) | (pAction = -1) | (pAction = 0)) {
                         let nextMove = currentBlock.move(pAction, 10);
                         let canPlace = grid.canPlacePiece(nextMove, 4);
-                    
+
                         if (canPlace = 0) {
                             do currentBlock.clearDraw(10, 20, 15, 15);
                             do currentBlock.setMappedShape(nextMove);
