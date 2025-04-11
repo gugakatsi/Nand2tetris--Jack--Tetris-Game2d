@@ -54,7 +54,7 @@ function Game.new 0
     pop temp 0
     push constant 0
     pop this 7
-    push constant 400
+    push constant 150
     pop this 9
     push constant 0
     pop this 8

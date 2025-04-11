@@ -25,7 +25,6 @@
             do spawnBlock(123);
 
             do initPlayerActionQueue();
-            do grid.clearFullLines();
 
             let lastKey = 0;
             let keyHoldTime = 0;
@@ -159,6 +158,9 @@
                 do currentBlock.clearDraw(10, 20, 15, 15);
                 do despawnBlock();
                 do spawnBlock(t);
+                
+                // CLEAR LINES GRID! IF ANY!
+                do grid.clearFullLines();
             }
 
             return;
@@ -190,13 +192,7 @@
                         if (canPlace = 0) {
                             do currentBlock.clearDraw(10, 20, 15, 15);
                             do currentBlock.setMappedShape(nextMove);
-                        } else {
-                            // TODO: throe event emiitter event: block landed
-                            do grid.lockPiece(currentBlock.getMappedShape(), 4);
-                            do currentBlock.clearDraw(10, 20, 15, 15);
-                            do despawnBlock();
-                            do spawnBlock(tick);
-                        }
+                        } 
                     }
 
                     if (pAction = 2) {

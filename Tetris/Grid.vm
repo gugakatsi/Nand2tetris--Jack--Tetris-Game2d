@@ -43,6 +43,11 @@ function Grid.init 0
     pop temp 0
     push constant 0
     return
+function Grid.getGridArray 0
+    push argument 0
+    pop pointer 0
+    push this 5
+    return
 function Grid.initGridArray 1
     push argument 0
     pop pointer 0
@@ -130,7 +135,7 @@ function Grid.simulateFullLines 0
     pop temp 0
     push constant 0
     return
-function Grid.clearFullLines 6
+function Grid.clearFullLines 7
     push argument 0
     pop pointer 0
     push constant 0
@@ -144,6 +149,8 @@ function Grid.clearFullLines 6
     pop local 2
     push constant 0
     pop local 4
+    push constant 0
+    pop local 6
 label Grid_4
     push local 0
     push this 4
@@ -202,6 +209,10 @@ label Grid_6
     eq
     not
     if-goto Grid_13
+    push local 6
+    push constant 1
+    add
+    pop local 6
     push pointer 0
     push local 0
     call Grid.clearRow 2
@@ -232,6 +243,10 @@ label Grid_5
     push constant 0
     eq
     not
+    push local 6
+    push constant 0
+    gt
+    and
     not
     if-goto Grid_15
     push pointer 0
@@ -268,15 +283,17 @@ label Grid_16
     add
     pop pointer 1
     push that 0
-    push constant 0
+    push constant 1
     eq
+    not
     push local 1
     push this 5
     add
     pop pointer 1
     push that 0
-    push constant 0
+    push constant 1
     eq
+    not
     or
     not
     if-goto Grid_19

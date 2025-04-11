@@ -22,9 +22,6 @@ function MainScene.new 0
     push pointer 0
     call MainScene.initPlayerActionQueue 1
     pop temp 0
-    push this 0
-    call Grid.clearFullLines 1
-    pop temp 0
     push constant 0
     pop this 10
     push constant 0
@@ -387,6 +384,9 @@ label MainScene_29
     push argument 1
     call MainScene.spawnBlock 2
     pop temp 0
+    push this 0
+    call Grid.clearFullLines 1
+    pop temp 0
 label MainScene_28
     push constant 0
     return
@@ -479,26 +479,6 @@ label MainScene_36
     pop temp 0
     goto MainScene_40
 label MainScene_41
-    push this 0
-    push this 4
-    call Block.getMappedShape 1
-    push constant 4
-    call Grid.lockPiece 3
-    pop temp 0
-    push this 4
-    push constant 10
-    push constant 20
-    push constant 15
-    push constant 15
-    call Block.clearDraw 5
-    pop temp 0
-    push pointer 0
-    call MainScene.despawnBlock 1
-    pop temp 0
-    push pointer 0
-    push argument 1
-    call MainScene.spawnBlock 2
-    pop temp 0
 label MainScene_40
     goto MainScene_38
 label MainScene_39

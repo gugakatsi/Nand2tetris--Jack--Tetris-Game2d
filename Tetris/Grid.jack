@@ -42,6 +42,10 @@ class Grid {
         return;
     }
 
+    method Array getGridArray() {
+        return gridArray;
+    }
+
     method void initGridArray() {
         var int i;
         let i = 0;
@@ -72,12 +76,13 @@ class Grid {
     }
 
     method void clearFullLines() {
-        var int rowStart, rowEnd, lastPartialRow, isRwFull, totalMixedLines, isClear;
+        var int rowStart, rowEnd, lastPartialRow, isRwFull, totalMixedLines, isClear, clearedRows;
         let rowStart = 0;
         let rowEnd = width;
         let isClear = 0;
         let lastPartialRow = -1;
         let totalMixedLines = 0;
+        let clearedRows = 0;
 
         // TODO: First check bottomest row if empty -> no need to check anything at all 
         // if (isRowClear((gridArraySize - width), gridArraySize)) {
@@ -100,6 +105,7 @@ class Grid {
             if (~(lastPartialRow = -1)) {
                 let isRwFull = isRowFull(rowStart, rowEnd);
                 if (isRwFull = 0) {
+                    let clearedRows = clearedRows + 1;
                     do clearRow(rowStart);
                 } else {
                     let lastPartialRow = rowStart;
@@ -114,7 +120,7 @@ class Grid {
             // let rowEnd = rowStart + width;
         }
 
-        if (~(lastPartialRow = 0)) {
+        if (~(lastPartialRow = 0) & (clearedRows > 0)) {
             // let gridArray[0] = 1;
             // let gridArray[1] = 1;
             do shiftDownRowsFrom(lastPartialRow, totalMixedLines);
@@ -130,7 +136,7 @@ class Grid {
         let isFull = 0;
 
         while ((r_s < r_e) & (isFull = 0)) {
-            if ((gridArray[r_s] = 0) | (gridArray[r_e] = 0)) {
+            if (~(gridArray[r_s] = 1) | ~(gridArray[r_e] = 1)) {
                 let isFull = -1;
             }
             let r_s = r_s + 1;

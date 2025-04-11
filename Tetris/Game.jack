@@ -33,7 +33,7 @@ class Game {
         do eventEmitter.injectInputHandlerSub(inputHandler);
         
         let tick = 0;
-        let tickInterval = 400; 
+        let tickInterval = 150; 
         let lastTock = 0;
 
         return this;
@@ -69,7 +69,7 @@ class Game {
 
         // Poll for input first:
         // do inputHandler.update();
-        
+
         // FIXME
 
         // Update scenes
