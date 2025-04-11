@@ -44,6 +44,10 @@ function Block.getMappedShapeOffset 0
     push argument 0
     pop pointer 0
     push constant 0
+    push this 6
+    add
+    pop pointer 1
+    push that 0
     return
 function Block.mapShapeTo 5
     push argument 0
@@ -124,12 +128,6 @@ label Block_4
     goto Block_0
 label Block_1
     push local 0
-    return
-function Block.rotate 0
-    push argument 0
-    pop pointer 0
-    push constant 1
-    call Array.new 1
     return
 function Block.getColByIndex 0
     push argument 0

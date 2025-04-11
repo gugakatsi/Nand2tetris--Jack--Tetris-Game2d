@@ -22,6 +22,9 @@ function MainScene.new 0
     push pointer 0
     call MainScene.initPlayerActionQueue 1
     pop temp 0
+    push this 0
+    call Grid.clearFullLines 1
+    pop temp 0
     push constant 0
     pop this 10
     push constant 0
@@ -323,13 +326,9 @@ label MainScene_27
 label MainScene_26
     push constant 0
     return
-function MainScene.tick 2
+function MainScene.tick 3
     push argument 0
     pop pointer 0
-    push pointer 0
-    push constant 0
-    call MainScene.addToPlayerActionQ 2
-    pop temp 0
     push this 4
     push constant 0
     push constant 10
@@ -340,9 +339,19 @@ function MainScene.tick 2
     push constant 4
     call Grid.canPlacePiece 3
     pop local 1
+    push this 0
+    push local 0
+    push constant 4
+    call Grid.collidesWithRockBottom 3
+    pop local 2
     push local 1
     push constant 0
     eq
+    push local 2
+    push constant 1
+    neg
+    eq
+    and
     not
     if-goto MainScene_29
     push this 4
@@ -381,19 +390,19 @@ label MainScene_29
 label MainScene_28
     push constant 0
     return
-function MainScene.update 6
+function MainScene.update 7
     push argument 0
     pop pointer 0
     call Keyboard.keyPressed 0
-    pop local 4
-    push local 4
+    pop local 5
+    push local 5
     push constant 0
     eq
     not
     not
     if-goto MainScene_31
     push pointer 0
-    push local 4
+    push local 5
     call MainScene.handleKeyInput 2
     pop temp 0
 label MainScene_32
@@ -427,28 +436,28 @@ label MainScene_36
     add
     pop pointer 1
     push that 0
-    pop local 2
-    push local 2
+    pop local 3
+    push local 3
     push constant 1
     eq
-    push local 2
+    push local 3
     push constant 1
     neg
     eq
     or
-    push local 2
+    push local 3
     push constant 0
     eq
     or
     not
     if-goto MainScene_39
     push this 4
-    push local 2
+    push local 3
     push constant 10
     call Block.move 3
-    pop local 5
+    pop local 6
     push this 0
-    push local 5
+    push local 6
     push constant 4
     call Grid.canPlacePiece 3
     pop local 1
@@ -465,7 +474,7 @@ label MainScene_36
     call Block.clearDraw 5
     pop temp 0
     push this 4
-    push local 5
+    push local 6
     call Block.setMappedShape 2
     pop temp 0
     goto MainScene_40
@@ -494,7 +503,7 @@ label MainScene_40
     goto MainScene_38
 label MainScene_39
 label MainScene_38
-    push local 2
+    push local 3
     push constant 2
     eq
     not
@@ -526,17 +535,26 @@ label MainScene_44
     push constant 10
     push constant 20
     call Block.mapShapeTo 4
-    pop local 5
+    pop local 6
     push this 0
-    push local 5
+    push local 6
     push constant 4
     call Grid.canPlacePiece 3
     pop local 1
     push local 1
+    push constant 0
+    eq
     not
     if-goto MainScene_47
     push this 4
-    push local 5
+    push constant 10
+    push constant 20
+    push constant 15
+    push constant 15
+    call Block.clearDraw 5
+    pop temp 0
+    push this 4
+    push local 6
     call Block.setMappedShape 2
     pop temp 0
     goto MainScene_46
@@ -545,7 +563,7 @@ label MainScene_46
     goto MainScene_42
 label MainScene_43
 label MainScene_42
-    push local 2
+    push local 3
     push constant 3
     eq
     not

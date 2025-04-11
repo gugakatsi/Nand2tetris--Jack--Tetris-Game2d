@@ -69,7 +69,7 @@ class Game {
 
         // Poll for input first:
         // do inputHandler.update();
-
+        
         // FIXME
 
         // Update scenes

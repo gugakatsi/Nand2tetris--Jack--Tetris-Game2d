@@ -42,7 +42,7 @@ class Block {
     }
 
     method int getMappedShapeOffset() {
-        return 0;
+        return mappedShape[0];
     }
 
     // shape, updated ox, oy
@@ -76,10 +76,6 @@ class Block {
         return mShape;
     }
 
-    method Array rotate(int index) {
-        return Array.new(1);
-    }
-
     method int getColByIndex(int index, int row, int gridWidth) {
         return (index - (row * gridWidth)); // mimic index % gridWidth
     }
@@ -102,15 +98,15 @@ class Block {
             let newPos = mappedShape[i];
 
             if (dir = 0) {
-                let newPos = mappedShape[i] + gridW; 
+                let newPos = (mappedShape[i] + gridW); 
             }
 
             if (dir = 1) {
-                let newPos = mappedShape[i] + 1;
+                let newPos = (mappedShape[i] + 1);
             }
 
             if (dir = -1) {
-                let newPos = mappedShape[i] - 1;
+                let newPos = (mappedShape[i] - 1);
             }
 
             if ((dir = 1) | (dir = -1)) {

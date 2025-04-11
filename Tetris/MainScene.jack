@@ -25,6 +25,7 @@
             do spawnBlock(123);
 
             do initPlayerActionQueue();
+            do grid.clearFullLines();
 
             let lastKey = 0;
             let keyHoldTime = 0;
@@ -144,12 +145,12 @@
         }
 
         method void tick(int t) {
-            var int nextMove, canPlace;
-            do addToPlayerActionQ(0);
+            var int nextMove, canPlace, touchesBottom;
             let nextMove = currentBlock.move(0, 10);
             let canPlace = grid.canPlacePiece(nextMove, 4);
+            let touchesBottom = grid.collidesWithRockBottom(nextMove, 4);
 
-            if (canPlace = 0) {
+            if ((canPlace = 0) & (touchesBottom = -1)) {
                 do currentBlock.clearDraw(10, 20, 15, 15);
                 do currentBlock.setMappedShape(nextMove);
             } else {
@@ -159,12 +160,13 @@
                 do despawnBlock();
                 do spawnBlock(t);
             }
+
             return;
         }
 
         // FIXME: PASS Tick to updates
         method void update(int tick) {
-            var int pi, canPlace, pAction, blockDidLand, key;
+            var int pi, canPlace, canRotate, pAction, blockDidLand, key;
             var Array nextMove;
 
             let key = Keyboard.keyPressed();
@@ -205,7 +207,9 @@
                         do currentBlock.setShape(blockFactory.getBlockFor(blockIndex, blockRotationIndex));
                         let nextMove = currentBlock.mapShapeTo(currentBlock.getMappedShapeOffset(), 10, 20);
                         let canPlace = grid.canPlacePiece(nextMove, 4);
-                        if (canPlace) {
+
+                        if (canPlace = 0) {
+                            do currentBlock.clearDraw(10, 20, 15, 15);
                             do currentBlock.setMappedShape(nextMove);
                         }
                     }
