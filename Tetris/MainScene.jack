@@ -1,6 +1,7 @@
     class MainScene {
         field Grid grid;
         field BagRandom bagRandom;
+        field Scores scores;
 
         field BlockFactory blockFactory;
         field Array currentBlockShape;
@@ -19,7 +20,10 @@
         constructor MainScene new() {
             let grid = Grid.new(15, 15, 10, 20);  
             let blockFactory = BlockFactory.new();
-            let bagRandom = BagRandom.new();   
+            let bagRandom = BagRandom.new(); 
+            let scores = Scores.new(135, 15);
+
+            do scores.printScore();
 
             do initPlayerActionQueue();
             do spawnBlock(123);
@@ -29,6 +33,7 @@
             let lastKey = 0;
             let keyHoldTime = 0;
             let debounceDelay = 0;
+            
 
             return this;
         }

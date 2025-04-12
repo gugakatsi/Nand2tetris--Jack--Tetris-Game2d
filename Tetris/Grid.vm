@@ -85,7 +85,7 @@ function Grid.simulateFullLines 0
     pop pointer 0
     push constant 0
     return
-function Grid.clearFullLines 8
+function Grid.clearFullLines 9
     push argument 0
     pop pointer 0
     push this 2
@@ -103,6 +103,9 @@ function Grid.clearFullLines 8
     pop local 7
     push constant 0
     pop local 6
+    push constant 1
+    neg
+    pop local 8
     push constant 1
     neg
     pop local 4
@@ -135,6 +138,8 @@ label Grid_2
     push constant 1
     add
     pop local 6
+    push local 0
+    pop local 8
     push pointer 0
     push local 0
     call Grid.clearRow 2
@@ -185,7 +190,8 @@ label Grid_3
     push pointer 0
     push local 3
     push local 7
-    call Grid.shiftDownRowsFrom 3
+    push local 8
+    call Grid.shiftDownRowsFrom 4
     pop temp 0
     goto Grid_8
 label Grid_9
@@ -496,9 +502,7 @@ function Grid.shiftDownRowsFrom 5
     pop local 1
     push argument 2
     pop local 4
-    push this 4
-    push this 2
-    sub
+    push argument 3
     pop local 3
 label Grid_24
     push local 4

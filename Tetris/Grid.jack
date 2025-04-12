@@ -74,6 +74,8 @@ class Grid {
         return;
     }
 
+    // FIXME: Track mixedLines correctly -> and shift down correctly
+    // BUG: gaps between blocks
     method void clearFullLines() {
         var int rowStart, rowEnd, arrW, lastPartialRow, isRwFull, isClear, clearedRows, totalMixedLines, lastClearedRow;
         let arrW = (width - 1);
@@ -83,7 +85,7 @@ class Grid {
         let lastPartialRow = -1;
         let totalMixedLines = 0;
         let clearedRows = 0;
-        let lastClearedRow = 0;
+        let lastClearedRow = -1;
 
         let isRwFull = -1;
         let isClear = -1;
@@ -93,6 +95,7 @@ class Grid {
 
             if (isRwFull = 0) {
                 let clearedRows = clearedRows + 1;
+                let lastClearedRow = rowStart;
                 do clearRow(rowStart);
             } else {
                 let isClear = isRowClear(rowStart, rowEnd);
@@ -109,7 +112,7 @@ class Grid {
         if (~(lastPartialRow = 0) & (clearedRows > 0)) {
             // let gridArray[0] = 1;
             // let gridArray[1] = 1;
-            do shiftDownRowsFrom(lastPartialRow, totalMixedLines);
+            do shiftDownRowsFrom(lastPartialRow, totalMixedLines, lastClearedRow);
         }
 
         do drawGrid();
@@ -231,12 +234,12 @@ class Grid {
         return;
     }
 
-    method void shiftDownRowsFrom(int rowStart, int totalMixedLines) {
+    method void shiftDownRowsFrom(int rowStart, int totalMixedLines, int lastClearedRow) {
         var int rS, rE, t_x, targetRowStart, tmL;
         let rS = rowStart;
         let rE = rowStart + (width - 1);
         let tmL = totalMixedLines;
-        let targetRowStart = (gridArraySize - width);
+        let targetRowStart = lastClearedRow;
 
         while(tmL > 0) {
             do copyRowToTarget(rS, targetRowStart);
