@@ -86,7 +86,7 @@
 
             if (eventType = 5) {
                 if (data = 0) { // Block landed
-                    do grid.clearFullLines();
+                    // do grid.clearFullLines();
                 }
 
                 if (data = 1) { // Score maybe...
@@ -144,7 +144,7 @@
         }
 
         method void tick(int t) {
-            var int nextMove, canPlace, touchesBottom;
+            var int nextMove, canPlace, touchesBottom, arr;
             let nextMove = currentBlock.move(0, 10);
             let canPlace = grid.canPlacePiece(nextMove, 4);
             let touchesBottom = grid.collidesWithRockBottom(nextMove, 4);
@@ -152,15 +152,20 @@
             if ((canPlace = 0) & (touchesBottom = -1)) {
                 do currentBlock.clearDraw(10, 20, 15, 15);
                 do currentBlock.setMappedShape(nextMove);
-            } else {
+            } 
+
+            if ((canPlace = -1) | (touchesBottom = 0)) {
                 // TODO: throe event emiitter event: block landed
-                do grid.lockPiece(currentBlock.getMappedShape(), 4);
                 do currentBlock.clearDraw(10, 20, 15, 15);
+                do grid.lockPiece(currentBlock.getMappedShape(), 4);
                 do despawnBlock();
                 do spawnBlock(t);
-                
-                // CLEAR LINES GRID! IF ANY!
+
+                // CLEAR LINES GRID! IF ANY!    
                 do grid.clearFullLines();
+
+                // let arr = grid.getGridArray();
+                // do printArray(arr, 200);
             }
 
             return;

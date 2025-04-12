@@ -1,39 +1,50 @@
 class BagRandom {
-    field Array bag;  // Array of 7 integers (0 to 6)
-    field int index;  // Current index in the bag
+    field Array bag;        // Array of 7 integers (0 to 6)
+    field int index;        // Current index in the bag
+    field int rngState;     // Internal RNG state for LCG
 
     constructor BagRandom new() {
         let bag = Array.new(7);
         let index = 0;
-
-        // Initial shuffle with default seed (e.g., 123)
-        do shuffleWithSeed(123);
+        do shuffleWithRNG(123); // Initial seed
         return this;
     }
 
-    // Re-initialize with a custom tick-based seed
     method void initWithTick(int tick) {
         let index = 0;
-        do shuffleWithSeed(tick);
+        do shuffleWithRNG(tick);
         return;
     }
-    
-    // Shuffle the bag using a tick-based pseudo-random seed
-    method void shuffleWithSeed(int seed) {
-        var int i, j, temp;
-        let i = 0;
 
-        // Fill bag with 0–6
+    // Sets up the seed for LCG
+    method void seedRNG(int seed) {
+        let rngState = seed;
+        return;
+    }
+
+    // Generates a pseudo-random number in [0, max)
+    method int randomMod(int max) {
+        let rngState = (rngState * 73) + 41;
+        return rngState - ((rngState / max) * max);
+    }
+
+    // Shuffle bag using LCG + Fisher-Yates (Knuth's algorithm P)
+    method void shuffleWithRNG(int seed) {
+        var int i, j, temp;
+
+        // Fill bag with 0 to 6
+        let i = 0;
         while (i < 7) {
             let bag[i] = i;
             let i = i + 1;
         }
 
-        // Fisher-Yates Shuffle with seed-based random index
+        do seedRNG(seed); // Initialize RNG
+
+        // Shuffle using Fisher-Yates
         let i = 6;
         while (i > 0) {
-            // j = pseudo-random % (i + 1)
-            let j = ((seed * (i + 1) + 137) - ((seed * (i + 1) + 137) / (i + 1)) * (i + 1));
+            let j = randomMod(i + 1);
 
             // Swap bag[i] and bag[j]
             let temp = bag[i];
@@ -44,19 +55,36 @@ class BagRandom {
         }
 
         let index = 0;
+
+        // Optional: Debug print
+        // do printBag();
+
         return;
     }
 
-    // Get the next tetromino type (0–6), reseed when exhausted
     method int getNext(int tick) {
         var int value;
         let value = bag[index];
         let index = index + 1;
 
         if (index = 7) {
-            do shuffleWithSeed(tick); // reseed with current tick
+            do shuffleWithRNG(tick);
         }
 
         return value;
+    }
+
+    // Optional: debug print of shuffled bag
+    method void printBag() {
+        var int i;
+        let i = 0;
+        do Output.printString("Shuffled Bag: ");
+        while (i < 7) {
+            do Output.printInt(bag[i]);
+            do Output.printString(" ");
+            let i = i + 1;
+        }
+        do Output.println();
+        return;
     }
 }

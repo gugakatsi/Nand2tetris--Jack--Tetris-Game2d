@@ -201,9 +201,6 @@ label MainScene_4
     eq
     not
     if-goto MainScene_17
-    push this 0
-    call Grid.clearFullLines 1
-    pop temp 0
     goto MainScene_16
 label MainScene_17
 label MainScene_16
@@ -323,7 +320,7 @@ label MainScene_27
 label MainScene_26
     push constant 0
     return
-function MainScene.tick 3
+function MainScene.tick 4
     push argument 0
     pop pointer 0
     push this 4
@@ -364,18 +361,29 @@ function MainScene.tick 3
     pop temp 0
     goto MainScene_28
 label MainScene_29
-    push this 0
-    push this 4
-    call Block.getMappedShape 1
-    push constant 4
-    call Grid.lockPiece 3
-    pop temp 0
+label MainScene_28
+    push local 1
+    push constant 1
+    neg
+    eq
+    push local 2
+    push constant 0
+    eq
+    or
+    not
+    if-goto MainScene_31
     push this 4
     push constant 10
     push constant 20
     push constant 15
     push constant 15
     call Block.clearDraw 5
+    pop temp 0
+    push this 0
+    push this 4
+    call Block.getMappedShape 1
+    push constant 4
+    call Grid.lockPiece 3
     pop temp 0
     push pointer 0
     call MainScene.despawnBlock 1
@@ -387,7 +395,9 @@ label MainScene_29
     push this 0
     call Grid.clearFullLines 1
     pop temp 0
-label MainScene_28
+    goto MainScene_30
+label MainScene_31
+label MainScene_30
     push constant 0
     return
 function MainScene.update 7
@@ -400,37 +410,37 @@ function MainScene.update 7
     eq
     not
     not
-    if-goto MainScene_31
+    if-goto MainScene_33
     push pointer 0
     push local 5
     call MainScene.handleKeyInput 2
     pop temp 0
-label MainScene_32
+label MainScene_34
     call Keyboard.keyPressed 0
     push constant 0
     eq
     not
     not
-    if-goto MainScene_33
+    if-goto MainScene_35
+    goto MainScene_34
+label MainScene_35
     goto MainScene_32
 label MainScene_33
-    goto MainScene_30
-label MainScene_31
-label MainScene_30
+label MainScene_32
     push this 4
     push constant 0
     eq
     not
     not
-    if-goto MainScene_35
+    if-goto MainScene_37
     push constant 0
     pop local 0
-label MainScene_36
+label MainScene_38
     push local 0
     push this 9
     lt
     not
-    if-goto MainScene_37
+    if-goto MainScene_39
     push local 0
     push this 8
     add
@@ -450,7 +460,7 @@ label MainScene_36
     eq
     or
     not
-    if-goto MainScene_39
+    if-goto MainScene_41
     push this 4
     push local 3
     push constant 10
@@ -465,7 +475,7 @@ label MainScene_36
     push constant 0
     eq
     not
-    if-goto MainScene_41
+    if-goto MainScene_43
     push this 4
     push constant 10
     push constant 20
@@ -477,17 +487,17 @@ label MainScene_36
     push local 6
     call Block.setMappedShape 2
     pop temp 0
+    goto MainScene_42
+label MainScene_43
+label MainScene_42
     goto MainScene_40
 label MainScene_41
 label MainScene_40
-    goto MainScene_38
-label MainScene_39
-label MainScene_38
     push local 3
     push constant 2
     eq
     not
-    if-goto MainScene_43
+    if-goto MainScene_45
     push this 7
     push constant 1
     add
@@ -496,12 +506,12 @@ label MainScene_38
     push constant 3
     gt
     not
-    if-goto MainScene_45
+    if-goto MainScene_47
     push constant 0
     pop this 7
-    goto MainScene_44
-label MainScene_45
-label MainScene_44
+    goto MainScene_46
+label MainScene_47
+label MainScene_46
     push this 4
     push this 2
     push this 6
@@ -525,7 +535,7 @@ label MainScene_44
     push constant 0
     eq
     not
-    if-goto MainScene_47
+    if-goto MainScene_49
     push this 4
     push constant 10
     push constant 20
@@ -537,31 +547,31 @@ label MainScene_44
     push local 6
     call Block.setMappedShape 2
     pop temp 0
-    goto MainScene_46
-label MainScene_47
-label MainScene_46
-    goto MainScene_42
-label MainScene_43
-label MainScene_42
+    goto MainScene_48
+label MainScene_49
+label MainScene_48
+    goto MainScene_44
+label MainScene_45
+label MainScene_44
     push local 3
     push constant 3
     eq
     not
-    if-goto MainScene_49
-    goto MainScene_48
-label MainScene_49
-label MainScene_48
+    if-goto MainScene_51
+    goto MainScene_50
+label MainScene_51
+label MainScene_50
     push local 0
     push constant 1
     add
     pop local 0
-    goto MainScene_36
-label MainScene_37
+    goto MainScene_38
+label MainScene_39
     push constant 0
     pop this 9
-    goto MainScene_34
-label MainScene_35
-label MainScene_34
+    goto MainScene_36
+label MainScene_37
+label MainScene_36
     push constant 0
     return
 function MainScene.draw 0
@@ -575,7 +585,7 @@ function MainScene.draw 0
     eq
     not
     not
-    if-goto MainScene_51
+    if-goto MainScene_53
     push this 4
     push constant 10
     push constant 20
@@ -583,8 +593,8 @@ function MainScene.draw 0
     push constant 15
     call Block.draw 5
     pop temp 0
-    goto MainScene_50
-label MainScene_51
-label MainScene_50
+    goto MainScene_52
+label MainScene_53
+label MainScene_52
     push constant 0
     return

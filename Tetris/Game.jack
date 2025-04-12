@@ -83,8 +83,9 @@ class Game {
     }
 
     method void draw() {
+        do mainScene.draw();
+
         if (currentScene = SCENE_MAIN) {
-            do mainScene.draw();
         } else {
             do retryScene.draw();
         }

@@ -131,14 +131,14 @@ label Game_2
 function Game.draw 0
     push argument 0
     pop pointer 0
+    push this 2
+    call MainScene.draw 1
+    pop temp 0
     push this 6
     push this 4
     eq
     not
     if-goto Game_5
-    push this 2
-    call MainScene.draw 1
-    pop temp 0
     goto Game_4
 label Game_5
     push this 3
