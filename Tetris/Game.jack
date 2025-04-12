@@ -76,7 +76,7 @@ class Game {
         if (currentScene = SCENE_MAIN) {
             do mainScene.update(tick);
         } else {
-            do retryScene.update();
+            do retryScene.update(tic);
         }
 
         return;

@@ -1,0 +1,47 @@
+class NextShapeLabel {
+    field int nextShapeIndex;
+    field Block block;
+    field Array blockShape;
+    field BlockFactory blockFactory;
+    field Array blockShapeMapped;
+
+    constructor NextShapeLabel new(int blockIndex) {
+        let nextShapeIndex = blockIndex;
+        return this;
+    }
+    
+    method void init(BlockFactory factory) {
+        var Array bs;
+        let bs = Array.new(16);
+        do printLabel();
+        
+        let blockFactory = factory;
+        let block = Block.new(0, 0, bs, 10);
+
+        let blockShape = blockFactory.getBlockFor(nextShapeIndex, 0);
+        do block.setShape(blockShape);
+
+
+        let blockShapeMapped = block.mapShapeTo(1, 4, 4);
+        do block.setMappedShape(blockShapeMapped);
+
+        return;
+    }
+
+    method void printLabel() {
+        do Output.moveCursor(1, 30);
+        do Output.printString("NEXT");
+        do Output.println();
+        return;
+    }
+
+    method void draw() {
+        do block.draw(4, 4, 240, 30); // Draw in fixed 4x4 corner grid
+        return;
+    }
+    
+    method void setNextShapeIndex(int idx) {
+        let nextShapeIndex = idx;
+        return;
+    }
+}

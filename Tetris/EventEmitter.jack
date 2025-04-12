@@ -48,7 +48,7 @@ class EventEmitter {
     // Emit an event to all subscribers.
     method void emit(int eventType, int data) {
         do mainSceneSub.handleEvent(eventType, data);
-        do retrySceneSub.handleEvent(eventType, data);
+        /do retrySceneSub.handleEvent(eventType, data);
         do gameSub.handleEvent(eventType, data);
         do inputHandlerSub.handleEvent(eventType, data);
         return;

@@ -15,6 +15,7 @@ class RetryScene {
         let achievedScore = 0;
         let achievedScore = 0;
         let hasDrawnResults = 0;
+        return;
     }
 
     method void injectEventEmitter(EventEmitter evEmitter) {
@@ -35,6 +36,7 @@ class RetryScene {
     }
     
     method void update(int tick) {
+        var in
         let key = Keyboard.keyPressed();
         if (~(key = 0)) {
             if (key = 82) { // R - to restart game

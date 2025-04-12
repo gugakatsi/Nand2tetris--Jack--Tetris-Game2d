@@ -123,7 +123,8 @@ label Game_0
     goto Game_2
 label Game_3
     push this 3
-    call RetryScene.update 1
+    push this 7
+    call RetryScene.update 2
     pop temp 0
 label Game_2
     push constant 0

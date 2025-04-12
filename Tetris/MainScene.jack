@@ -2,6 +2,7 @@
         field Grid grid;
         field BagRandom bagRandom;
         field Scores scores;
+        field NextShapeLabel nextShapeLabel;
 
         field BlockFactory blockFactory;
         field Array currentBlockShape;
@@ -17,16 +18,21 @@
         field int keyHoldTime;
         field int debounceDelay;
 
+        field int gameState = 0;
+
         constructor MainScene new() {
             let grid = Grid.new(15, 15, 10, 20);  
             let blockFactory = BlockFactory.new();
             let bagRandom = BagRandom.new(); 
             let scores = Scores.new(135, 15);
+            let nextShapeLabel = NextShapeLabel.new(0);
+            
 
             do scores.printScore();
 
             do initPlayerActionQueue();
             do spawnBlock(123);
+            do nextShapeLabel.setNextShapeIndex(blockIndex);
 
             do initPlayerActionQueue();
 
@@ -34,8 +40,23 @@
             let keyHoldTime = 0;
             let debounceDelay = 0;
             
-
             return this;
+        }
+
+        method void resetScene() {
+            let gameState = 0;
+        }
+
+        method void checkForGameOver(Array lockedPieceShape) {
+            var int i = 0;
+            let i = 0;
+            while (i < 4) {
+                if (lockedPieceShape[i] < 40) {
+                    let gameState = -1;
+                    // TODO: THROW EVENT WITH EMITTER -> TRANSFORM TO RETRY SCENE
+                }
+            }
+            return;
         }
 
         method void initPlayerActionQueue() {
@@ -43,7 +64,7 @@
             let playerActionQueueIndex = 0;
             return;
         }
-        
+
         method void addToPlayerActionQ(int action) {
             if (playerActionQueueIndex > 99) {
                 do Output.printString("OUT OF BOUNDS");
@@ -167,6 +188,7 @@
                 do spawnBlock(t);
 
                 // CLEAR LINES GRID! IF ANY!    
+                do checkForGameOver();
                 do grid.clearFullLines();
 
                 // let arr = grid.getGridArray();
@@ -188,8 +210,6 @@
                 // Prevent holding input
                 while (~(Keyboard.keyPressed() = 0)) { }
             }
-
-
 
             if (~(currentBlock = null)) {
                 let pi = 0;
@@ -235,6 +255,7 @@
 
         method void draw() {
             do grid.draw();
+            do nextShapeLabel.draw();
             
             if (~(currentBlock = null)) {
                 do currentBlock.draw(10, 20, 15, 15);
