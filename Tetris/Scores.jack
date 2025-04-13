@@ -64,6 +64,11 @@ class Scores {
         return linesCleared;
     }
 
+    // FIXME
+    method void clearScore() {
+        return;
+    }
+
     method void printScore() {
         do Output.moveCursor(1, 17);
         do Output.printString("Score: ");

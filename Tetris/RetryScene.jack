@@ -15,8 +15,14 @@ class RetryScene {
 
     method void resetScene() {
         let achievedScore = 0;
-        let achievedScore = 0;
-        let hasDrawnResults = 0;
+        let achievedLines = 0;
+        do init();
+        return;
+    }
+
+    method void setStats(int score, int lines) {
+        let achievedScore = score;
+        let achievedLines = lines;
         return;
     }
 
@@ -34,6 +40,7 @@ class RetryScene {
     }
 
     method void init() {
+        let hasDrawnResults = 0;
         return;
     }
     
@@ -59,7 +66,6 @@ class RetryScene {
     method void printText() {
         do Output.moveCursor(3, 9);
         do Output.printString("Press R to restart");
-        do Output.printInt(achievedScore);
         do Output.println();
 
         do Output.moveCursor(4, 9);

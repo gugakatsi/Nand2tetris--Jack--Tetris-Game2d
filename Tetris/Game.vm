@@ -33,11 +33,12 @@ function Game.new 0
     call InputHandler.new 0
     pop this 1
     push pointer 0
-    call MainScene.new 1
-    pop this 2
-    push pointer 0
     call RetryScene.new 1
     pop this 3
+    push pointer 0
+    push this 3
+    call MainScene.new 2
+    pop this 2
     push this 0
     push this 2
     call EventEmitter.injectMainSceneSub 2
@@ -167,6 +168,9 @@ function Game.transitionSceneTo 0
     push this 2
     call MainScene.resetScene 1
     pop temp 0
+    push this 3
+    call RetryScene.init 1
+    pop temp 0
     push this 5
     pop this 6
     goto Game_8
@@ -174,9 +178,14 @@ label Game_9
     push this 3
     call RetryScene.resetScene 1
     pop temp 0
+    push this 2
+    call MainScene.init 1
+    pop temp 0
     push this 4
     pop this 6
 label Game_8
+    call Screen.clearScreen 0
+    pop temp 0
     call Screen.clearScreen 0
     pop temp 0
     push constant 0

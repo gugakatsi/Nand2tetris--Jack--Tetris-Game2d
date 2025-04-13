@@ -23,8 +23,8 @@ class Game {
         let eventEmitter = EventEmitter.new();
         let inputHandler = InputHandler.new();
         
-        let mainScene = MainScene.new(this);
         let retryScene = RetryScene.new(this);
+        let mainScene = MainScene.new(this, retryScene);
 
         // inject subscribers into EventEmitter
         do eventEmitter.injectMainSceneSub(mainScene);
@@ -88,15 +88,18 @@ class Game {
     method void transitionSceneTo(int prevScene, int newScene) {      
         // do Output.printString("GAME OVER OVER");        
         do Screen.clearScreen();
-        
+
         if (prevScene = 0) {
             do mainScene.resetScene();
+            do retryScene.init();
             let currentScene = SCENE_RETRY;
         } else {
             do retryScene.resetScene();
+            do mainScene.init();
             let currentScene = SCENE_MAIN;
         }
     
+        do Screen.clearScreen();
         do Screen.clearScreen();
 
         return;

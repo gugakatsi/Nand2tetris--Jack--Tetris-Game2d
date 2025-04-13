@@ -14,9 +14,19 @@ function RetryScene.resetScene 0
     push constant 0
     pop this 2
     push constant 0
-    pop this 2
+    pop this 3
+    push pointer 0
+    call RetryScene.init 1
+    pop temp 0
     push constant 0
-    pop this 4
+    return
+function RetryScene.setStats 0
+    push argument 0
+    pop pointer 0
+    push argument 1
+    pop this 2
+    push argument 2
+    pop this 3
     push constant 0
     return
 function RetryScene.injectEventEmitter 0
@@ -54,6 +64,8 @@ label RetryScene_0
 function RetryScene.init 0
     push argument 0
     pop pointer 0
+    push constant 0
+    pop this 4
     push constant 0
     return
 function RetryScene.update 2

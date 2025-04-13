@@ -1,5 +1,6 @@
     class MainScene {
         field Game gameRef;
+        field RetryScene retrySceneRef;
         field EventEmitter eventEmitter;
 
         field Grid grid;
@@ -21,9 +22,22 @@
         field int gameState;
         field int gameLevel;
 
-        constructor MainScene new(Game game) {
+        constructor MainScene new(Game game, RetryScene retryScene) {
             let gameRef = game;
+            let retrySceneRef = retryScene;
+            do init();
+            
+            return this;
+        }
 
+        method void resetScene() {
+            // let gameState = 0;
+            do grid.init();
+            do despawnBlock();
+            return;
+        }
+
+        method void init() {          
             let grid = Grid.new(15, 15, 10, 20);  
             let blockFactory = BlockFactory.new();
             let bagRandom = BagRandom.new(); 
@@ -37,18 +51,12 @@
             do initPlayerActionQueue();
             do spawnBlock(123);
             do nextShapeLabel.setNextShapeIndex(nextShapeIndex);
+            do nextShapeLabel.draw();
 
             let gameState = 0;
             let gameLevel = 1;
 
             do initPlayerActionQueue();
-            
-            return this;
-        }
-
-        method void resetScene() {
-            let gameState = 0;
-            do grid.init();
             return;
         }
 
@@ -127,6 +135,7 @@
             let currentBlock = Block.new(0, 0, currentBlockShape, 10); 
             let currentBlockCoords = currentBlock.mapShapeTo(3, 10, 20);
             do currentBlock.setMappedShape(currentBlockCoords);
+            do currentBlock.updateOffset(-3, 10, 3);
 
             let nextShapeIndex = bagRandom.getNext(tick);
             do nextShapeLabel.setNextShapeIndex(nextShapeIndex); // TODO: as event?
@@ -166,6 +175,11 @@
 
         method void tick(int t) {
             var int nextMove, canPlace, touchesBottom, arr;
+
+            if (gameState = -1) {
+                return;
+            }
+
             let nextMove = currentBlock.move(0, 10);
             let canPlace = grid.canPlacePiece(nextMove, 4);
             let touchesBottom = grid.collidesWithRockBottom(nextMove, 4);
@@ -173,6 +187,7 @@
             if ((canPlace = 0) & (touchesBottom = -1)) {
                 do currentBlock.clearDraw(10, 20, 15, 15);
                 do currentBlock.setMappedShape(nextMove);
+                do currentBlock.updateOffset(0, 10, 0);
             } 
 
             if ((canPlace = -1) | (touchesBottom = 0)) {
@@ -192,7 +207,8 @@
                 let arr[1] = grid.clearFullLines();
                 do scores.addScore(arr[1]);
                 let arr[0] = scores.getScore();
-                do eventEmitter.emit(2, arr, 2);
+                // do eventEmitter.emit(2, arr, 2);
+                do retrySceneRef.setStats(scores.getScore(), scores.getLinesCleared());
                 do scores.printScore();
                 // let arr = grid.getGridArray();
                 // do printArray(arr, 200);
@@ -205,15 +221,14 @@
             return;
         }
 
-        method void init() {
-            do grid.init();
-            return;
-        }
-
         // FIXME: PASS Tick to updates
         method void update(int tick) {
             var int pi, canPlace, canRotate, pAction, blockDidLand, key;
             var Array nextMove;
+
+            if (gameState = -1) {
+                return;
+            }
 
             let key = Keyboard.keyPressed();
             if (~(key = 0)) {
@@ -234,6 +249,7 @@
                         if (canPlace = 0) {
                             do currentBlock.clearDraw(10, 20, 15, 15);
                             do currentBlock.setMappedShape(nextMove);
+                            do currentBlock.updateOffset(pAction, 10, 0);
                         } 
                     }
 
@@ -247,7 +263,7 @@
                         let canPlace = grid.canPlacePiece(nextMove, 4);
                         do currentBlock.calculateOffsetBox(10);
                         // 
-
+                        // do printArray(currentBlock.getOffsetBox(), 16);
                         // 
                         let canRotate = currentBlock.isLegalMoveInOffsets(nextMove, 4);
 
@@ -271,13 +287,15 @@
         }
 
         method void draw() {
-            do grid.draw();
-            do nextShapeLabel.draw();
+            if (gameState = 0){
+                do grid.draw();
+                do nextShapeLabel.draw();
             
-            if (~(currentBlock = null)) {
-                do currentBlock.draw(10, 20, 15, 15);
+                if (~(currentBlock = null)) {
+                    do currentBlock.draw(10, 20, 15, 15);
+                }
             }
-        
+
             return;
         }
 

@@ -65,7 +65,8 @@ class Block {
         let virtualCol = 0;
 
         let mShape = Array.new(mappedShapeSize);
-        let offset = ((gridPos) + (virtualRow * gridW) + (virtualCol));
+
+        let offset = gridPos;
 
         while ((i < shapeSize) & (mShapeIndex < mappedShapeSize)) {
             if (shape[i] = 1) {
@@ -133,6 +134,10 @@ class Block {
         return movedShape;
     }
 
+    method Array getOffsetBox() {
+        return illegalOffsetBox;
+    }
+
     method void calculateOffsetBox(int gridW) {
         var int i, illegalI, virtualRow, virtualCol, coord, currentRealRow;
         let i = 0;
@@ -169,7 +174,7 @@ class Block {
         var int i, i1, isLegal;
         let i = 0;
         let isLegal = 0;
-    
+
         while ((i < size) & (isLegal = 0)) {
             let i1 = 0;
 
@@ -186,18 +191,22 @@ class Block {
         return isLegal;
     }
 
-    method void updateOffset(int dir, int gridW) {
-        if (dir = 0) {
-            let offset = offset + gridW;
-        }
+    method void updateOffset(int dir, int gridW, int gridPos) {
+        // if (dir = -3) {
+        //     let offset = gridPos;
+        // }
 
-        if (dir = 1) {
-            let offset = offset + 1;
-        }
+        // if (dir = 0) {
+        //     let offset = offset + gridW;
+        // }
 
-        if (dir = -1) {
-            let offset = offset - 1;
-        }
+        // if (dir = 1) {
+        //     let offset = offset + 1;
+        // }
+
+        // if (dir = -1) {
+        //     let offset = offset - 1;
+        // }
 
         return;
     }
