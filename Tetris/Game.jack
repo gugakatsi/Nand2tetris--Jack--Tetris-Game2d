@@ -80,7 +80,7 @@ class Game {
 
     method void decTickInterval() {
         var int newInterval;
-        let newInterval = tickInterval - 40;
+        let newInterval = tickInterval - 20;
         let tickInterval = newInterval;
         return;
     }
