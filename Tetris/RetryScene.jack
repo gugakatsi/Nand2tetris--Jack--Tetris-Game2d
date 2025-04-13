@@ -1,10 +1,10 @@
 class RetryScene {
+    field EventEmitter eventEmitter;
+
     field int achievedScore;
     field int achievedLines;
 
     field int hasDrawnResults;
-
-    field EventEmitter eventEmitter;
 
     constructor RetryScene new() {
         let hasDrawnResults = 0;
@@ -24,7 +24,7 @@ class RetryScene {
     }
 
     method void handleEvent(int eventType, Array data, int dataSize) {
-        if (eventType = 4) { // MainScene
+        if (eventType = 2) { // Score event
             let achievedScore = data[0];
             let achievedLines = data[1];
         }
@@ -36,11 +36,13 @@ class RetryScene {
     }
     
     method void update(int tick) {
-        var in
+        var int key, eventData;
         let key = Keyboard.keyPressed();
         if (~(key = 0)) {
             if (key = 82) { // R - to restart game
-                do eventEmitter.emit(5, 0);
+                let eventData = Array.new(1);
+                let eventData[0] = 1;
+                do eventEmitter.emit(5, eventData, 1);
             }
             // Prevent holding input
             while (~(Keyboard.keyPressed() = 0)) { }

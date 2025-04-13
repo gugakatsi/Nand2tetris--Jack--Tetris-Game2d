@@ -38,6 +38,9 @@ class Scores {
         if (cleared = 4) {
             let currentScore = currentScore + 800;
         }
+        if (cleared > 4) {
+            let currentScore = currentScore + 2000;
+        }
 
         let linesCleared = linesCleared + cleared;
 

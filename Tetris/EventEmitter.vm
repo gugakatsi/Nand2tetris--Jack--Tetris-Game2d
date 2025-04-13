@@ -53,17 +53,26 @@ function EventEmitter.emit 0
     push this 1
     push argument 1
     push argument 2
-    call MainScene.handleEvent 3
+    push argument 3
+    call MainScene.handleEvent 4
+    pop temp 0
+    push this 2
+    push argument 1
+    push argument 2
+    push argument 3
+    call RetryScene.handleEvent 4
     pop temp 0
     push this 3
     push argument 1
     push argument 2
-    call Game.handleEvent 3
+    push argument 3
+    call Game.handleEvent 4
     pop temp 0
     push this 4
     push argument 1
     push argument 2
-    call InputHandler.handleEvent 3
+    push argument 3
+    call InputHandler.handleEvent 4
     pop temp 0
     push constant 0
     return

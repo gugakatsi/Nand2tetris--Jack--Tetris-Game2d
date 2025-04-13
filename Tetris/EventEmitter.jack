@@ -1,8 +1,4 @@
 // EventEmitter.jack
-
-// 0 - Keyboard event
-// 1 - Scene event
-// 2 - Game event
 class EventEmitter {
     field int subscriberCount;
     // Hardcoded cause jack doesn't support inheritance
@@ -46,11 +42,15 @@ class EventEmitter {
     }
     
     // Emit an event to all subscribers.
-    method void emit(int eventType, int data) {
-        do mainSceneSub.handleEvent(eventType, data);
-        /do retrySceneSub.handleEvent(eventType, data);
-        do gameSub.handleEvent(eventType, data);
-        do inputHandlerSub.handleEvent(eventType, data);
+    // 0 - Keyboard event
+    // 1 - Scene ( handled by Game to transition )
+    // 2 - Score ( handled by RetryScene for example )
+    // 3 - 
+    method void emit(int eventType, Array data, int dataSize) {
+        do mainSceneSub.handleEvent(eventType, data, dataSize);
+        do retrySceneSub.handleEvent(eventType, data, dataSize);
+        do gameSub.handleEvent(eventType, data, dataSize);
+        do inputHandlerSub.handleEvent(eventType, data, dataSize);
         return;
     }
 }

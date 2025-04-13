@@ -76,6 +76,18 @@ label Scores_4
     goto Scores_6
 label Scores_7
 label Scores_6
+    push argument 1
+    push constant 4
+    gt
+    not
+    if-goto Scores_9
+    push this 0
+    push constant 2000
+    add
+    pop this 0
+    goto Scores_8
+label Scores_9
+label Scores_8
     push this 1
     push argument 1
     add
@@ -88,14 +100,14 @@ label Scores_6
     sub
     gt
     not
-    if-goto Scores_9
+    if-goto Scores_11
     push this 2
     push constant 1
     add
     pop this 2
-    goto Scores_8
-label Scores_9
-label Scores_8
+    goto Scores_10
+label Scores_11
+label Scores_10
     push constant 0
     return
 function Scores.getScore 0

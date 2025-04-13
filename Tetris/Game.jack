@@ -45,7 +45,16 @@ class Game {
         return;
     }
 
-    method void handleEvent(int eventType, int data) {
+    method void handleEvent(int eventType, Array data, int dataSize) {
+        if (eventType = 1) { // Transition scene event
+            if (data[0] = 0) {
+                // TODO: trans to RetryScene
+                do Output.printString("GAME OVER OVER");
+                do Output.println();
+            } else {
+                // TODO: trans to MainScene
+            }
+        }
         return;
     }
 
@@ -55,6 +64,10 @@ class Game {
 
         do mainScene.init();
         do retryScene.init();
+
+        do inputHandler.injectEventEmitter(eventEmitter);
+        do mainScene.injectEventEmitter(eventEmitter);
+        do retryScene.injectEventEmitter(eventEmitter);
 
         return;
     }
@@ -76,7 +89,7 @@ class Game {
         if (currentScene = SCENE_MAIN) {
             do mainScene.update(tick);
         } else {
-            do retryScene.update(tic);
+            do retryScene.update(tick);
         }
 
         return;

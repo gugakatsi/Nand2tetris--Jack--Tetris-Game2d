@@ -1,4 +1,6 @@
     class MainScene {
+        field EventEmitter eventEmitter;
+
         field Grid grid;
         field BagRandom bagRandom;
         field Scores scores;
@@ -14,11 +16,7 @@
         field Array playerActionQueue;
         field int playerActionQueueIndex;
 
-        field int lastKey;
-        field int keyHoldTime;
-        field int debounceDelay;
-
-        field int gameState = 0;
+        field int gameState;
 
         constructor MainScene new() {
             let grid = Grid.new(15, 15, 10, 20);  
@@ -34,31 +32,35 @@
             do spawnBlock(123);
             do nextShapeLabel.setNextShapeIndex(blockIndex);
 
-            do initPlayerActionQueue();
+            let gameState = 0;
 
-            let lastKey = 0;
-            let keyHoldTime = 0;
-            let debounceDelay = 0;
+            do initPlayerActionQueue();
             
             return this;
         }
 
         method void resetScene() {
             let gameState = 0;
-        }
-
-        method void checkForGameOver(Array lockedPieceShape) {
-            var int i = 0;
-            let i = 0;
-            while (i < 4) {
-                if (lockedPieceShape[i] < 40) {
-                    let gameState = -1;
-                    // TODO: THROW EVENT WITH EMITTER -> TRANSFORM TO RETRY SCENE
-                }
-            }
             return;
         }
 
+        method void checkForGameOver(Array lockedPieceShape) {
+            var Array eventData;
+            var int i;
+            let i = 0;
+
+            while ((i < 4) & (gameState = 0)) {
+                if (lockedPieceShape[i] < 30) {
+                    let gameState = -1;
+                    let eventData = Array.new(1);
+                    let eventData[0] = 0;
+                    do eventEmitter.emit(1, eventData, 1);
+                }
+                let i = i + 1;
+            }
+            return;
+        }
+    
         method void initPlayerActionQueue() {
             let playerActionQueue = Array.new(100);
             let playerActionQueueIndex = 0;
@@ -89,27 +91,13 @@
             return;
         }
 
-        method void handleEvent(int eventType, int data) {
-            // Keyboard events
-            if (eventType = 0) {
-                if (data = 130) { // LEFT
-                    do addToPlayerActionQ(-1);
-                    // HERE PRINT DOESNT WORK
-                }
+       method void injectEventEmitter(EventEmitter evEmitter) {
+            let eventEmitter = evEmitter;
+            return;
+        }
 
-                if (data = 132) { // RIGHT
-                    do addToPlayerActionQ(1);
-                }
-
-                if (data = 131) { // UP - rotate
-                    do addToPlayerActionQ(2);
-                }
-
-                if (data = 32) { // SPACE - drop
-                    do addToPlayerActionQ(3);
-                }
-            }
-
+        method void handleEvent(int eventType, Array data, int dataSize) {
+  
             if (eventType = 5) {
                 if (data = 0) { // Block landed
                     // do grid.clearFullLines();
@@ -137,11 +125,6 @@
         method void despawnBlock() {
             let currentBlockShape = null; // FIXME: sure?
             let currentBlock = null;
-            return;
-        }
-
-        method void init() {
-            do grid.init();
             return;
         }
 
@@ -181,20 +164,29 @@
             } 
 
             if ((canPlace = -1) | (touchesBottom = 0)) {
-                // TODO: throe event emiitter event: block landed
-                do currentBlock.clearDraw(10, 20, 15, 15);
+                do currentBlock.clearDraw(10, 20, 15, 15); 
+                do checkForGameOver(currentBlock.getMappedShape());
+
                 do grid.lockPiece(currentBlock.getMappedShape(), 4);
                 do despawnBlock();
                 do spawnBlock(t);
 
-                // CLEAR LINES GRID! IF ANY!    
-                do checkForGameOver();
-                do grid.clearFullLines();
-
+                // Clear lines and Add score if any
+                let arr = Array.new(2);
+                let arr[1] = grid.clearFullLines();
+                do scores.addScore(arr[1]);
+                let arr[0] = scores.getScore();
+                do eventEmitter.emit(2, arr, 2);
+                do scores.printScore();
                 // let arr = grid.getGridArray();
                 // do printArray(arr, 200);
             }
 
+            return;
+        }
+
+        method void init() {
+            do grid.init();
             return;
         }
 

@@ -12,7 +12,7 @@ function InputHandler.dispose 0
     pop temp 0
     push constant 0
     return
-function InputHandler.injectEventEmiiter 0
+function InputHandler.injectEventEmitter 0
     push argument 0
     pop pointer 0
     push argument 1
@@ -40,11 +40,6 @@ function InputHandler.update 1
     not
     not
     if-goto InputHandler_1
-    push this 0
-    push constant 0
-    push local 0
-    call EventEmitter.emit 3
-    pop temp 0
 label InputHandler_2
     call Keyboard.keyPressed 0
     push constant 0
