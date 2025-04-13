@@ -184,10 +184,6 @@ label Game_9
     push this 4
     pop this 6
 label Game_8
-    call Screen.clearScreen 0
-    pop temp 0
-    call Screen.clearScreen 0
-    pop temp 0
     push constant 0
     return
 function Game.init 0

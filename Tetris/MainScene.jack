@@ -47,6 +47,7 @@
             let nextShapeLabel = NextShapeLabel.new(0, 10, 20, blockFactory);
             
             do scores.printScore();
+            do nextShapeLabel.printLabel();
 
             do initPlayerActionQueue();
             do spawnBlock(123);

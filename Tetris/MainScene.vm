@@ -52,6 +52,9 @@ function MainScene.init 0
     push this 5
     call Scores.printScore 1
     pop temp 0
+    push this 6
+    call NextShapeLabel.printLabel 1
+    pop temp 0
     push pointer 0
     call MainScene.initPlayerActionQueue 1
     pop temp 0
