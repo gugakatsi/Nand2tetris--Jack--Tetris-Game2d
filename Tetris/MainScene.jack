@@ -1,4 +1,5 @@
     class MainScene {
+        field Game gameRef;
         field EventEmitter eventEmitter;
 
         field Grid grid;
@@ -18,8 +19,11 @@
         field int playerActionQueueIndex;
         
         field int gameState;
+        field int gameLevel;
 
-        constructor MainScene new() {
+        constructor MainScene new(Game game) {
+            let gameRef = game;
+
             let grid = Grid.new(15, 15, 10, 20);  
             let blockFactory = BlockFactory.new();
             let bagRandom = BagRandom.new(); 
@@ -35,6 +39,7 @@
             do nextShapeLabel.setNextShapeIndex(nextShapeIndex);
 
             let gameState = 0;
+            let gameLevel = 1;
 
             do initPlayerActionQueue();
             
@@ -43,6 +48,7 @@
 
         method void resetScene() {
             let gameState = 0;
+            do grid.init();
             return;
         }
 
@@ -56,7 +62,8 @@
                     let gameState = -1;
                     let eventData = Array.new(1);
                     let eventData[0] = 0;
-                    do eventEmitter.emit(1, eventData, 1);
+                    // do eventEmitter.emit(1, eventData, 1);
+                    do gameRef.transitionSceneTo(0, 1);
                 }
                 let i = i + 1;
             }
@@ -115,6 +122,7 @@
 
         method void spawnBlock(int tick) {
             let blockRotationIndex = 0;
+            let blockIndex = nextShapeIndex;
             let currentBlockShape = blockFactory.getBlockFor(nextShapeIndex, 0);
             let currentBlock = Block.new(0, 0, currentBlockShape, 10); 
             let currentBlockCoords = currentBlock.mapShapeTo(3, 10, 20);
@@ -171,6 +179,10 @@
                 do currentBlock.clearDraw(10, 20, 15, 15); 
                 do checkForGameOver(currentBlock.getMappedShape());
 
+                if (gameState = -1) {
+                    return;
+                }
+
                 do grid.lockPiece(currentBlock.getMappedShape(), 4);
                 do despawnBlock();
                 do spawnBlock(t);
@@ -184,6 +196,10 @@
                 do scores.printScore();
                 // let arr = grid.getGridArray();
                 // do printArray(arr, 200);
+                if (~(gameLevel = scores.getLevel())) {
+                    do gameRef.decTickInterval();
+                    let gameLevel = scores.getLevel();
+                }
             }
 
             return;

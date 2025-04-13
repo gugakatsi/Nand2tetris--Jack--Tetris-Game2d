@@ -73,6 +73,10 @@ class Scores {
         do Output.printString("Lines: ");
         do Output.printInt(linesCleared);
         do Output.println();
+        do Output.moveCursor(3, 17);
+        do Output.printString("Level: ");
+        do Output.printInt(level);
+        do Output.println();
         return;
     }
 }

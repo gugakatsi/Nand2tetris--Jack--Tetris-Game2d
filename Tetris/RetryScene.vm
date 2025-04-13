@@ -1,27 +1,29 @@
 function RetryScene.new 0
-    push constant 4
+    push constant 5
     call Memory.alloc 1
     pop pointer 0
+    push argument 0
+    pop this 0
     push constant 0
-    pop this 3
+    pop this 4
     push pointer 0
     return
-function RetryScene.reset 0
+function RetryScene.resetScene 0
     push argument 0
     pop pointer 0
     push constant 0
-    pop this 1
+    pop this 2
     push constant 0
-    pop this 1
+    pop this 2
     push constant 0
-    pop this 3
+    pop this 4
     push constant 0
     return
 function RetryScene.injectEventEmitter 0
     push argument 0
     pop pointer 0
     push argument 1
-    pop this 0
+    pop this 1
     push constant 0
     return
 function RetryScene.handleEvent 0
@@ -37,13 +39,13 @@ function RetryScene.handleEvent 0
     add
     pop pointer 1
     push that 0
-    pop this 1
+    pop this 2
     push constant 1
     push argument 2
     add
     pop pointer 1
     push that 0
-    pop this 2
+    pop this 3
     goto RetryScene_0
 label RetryScene_1
 label RetryScene_0
@@ -66,7 +68,7 @@ function RetryScene.update 2
     not
     if-goto RetryScene_3
     push local 0
-    push constant 82
+    push constant 114
     eq
     not
     if-goto RetryScene_5
@@ -82,11 +84,12 @@ function RetryScene.update 2
     push temp 0
     pop that 0
     push this 0
-    push constant 5
-    push local 1
     push constant 1
-    call EventEmitter.emit 4
+    push constant 0
+    call Game.transitionSceneTo 3
     pop temp 0
+    push constant 0
+    return
     goto RetryScene_4
 label RetryScene_5
 label RetryScene_4
@@ -151,7 +154,7 @@ function RetryScene.printText 0
     call String.appendChar 2
     call Output.printString 1
     pop temp 0
-    push this 1
+    push this 2
     call Output.printInt 1
     pop temp 0
     call Output.println 0
@@ -178,7 +181,7 @@ function RetryScene.printText 0
     call String.appendChar 2
     call Output.printString 1
     pop temp 0
-    push this 1
+    push this 2
     call Output.printInt 1
     pop temp 0
     call Output.println 0
@@ -205,7 +208,7 @@ function RetryScene.printText 0
     call String.appendChar 2
     call Output.printString 1
     pop temp 0
-    push this 2
+    push this 3
     call Output.printInt 1
     pop temp 0
     call Output.println 0
@@ -215,7 +218,7 @@ function RetryScene.printText 0
 function RetryScene.draw 0
     push argument 0
     pop pointer 0
-    push this 3
+    push this 4
     push constant 0
     eq
     not
@@ -224,7 +227,7 @@ function RetryScene.draw 0
     call RetryScene.printText 1
     pop temp 0
     push constant 1
-    pop this 3
+    pop this 4
     goto RetryScene_8
 label RetryScene_9
 label RetryScene_8

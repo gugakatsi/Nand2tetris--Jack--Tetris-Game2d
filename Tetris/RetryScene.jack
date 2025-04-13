@@ -1,4 +1,5 @@
 class RetryScene {
+    field Game gameRef;
     field EventEmitter eventEmitter;
 
     field int achievedScore;
@@ -6,12 +7,13 @@ class RetryScene {
 
     field int hasDrawnResults;
 
-    constructor RetryScene new() {
+    constructor RetryScene new(Game game) {
+        let gameRef = game;
         let hasDrawnResults = 0;
         return this;
     }
 
-    method void reset() {
+    method void resetScene() {
         let achievedScore = 0;
         let achievedScore = 0;
         let hasDrawnResults = 0;
@@ -39,10 +41,13 @@ class RetryScene {
         var int key, eventData;
         let key = Keyboard.keyPressed();
         if (~(key = 0)) {
-            if (key = 82) { // R - to restart game
+            if (key = 114) { // R - to restart game
                 let eventData = Array.new(1);
                 let eventData[0] = 1;
-                do eventEmitter.emit(5, eventData, 1);
+                // do eventEmitter.emit(5, eventData, 1);
+                // do Output.printString("TRANSITION TO MAIN PLEASE");
+                do gameRef.transitionSceneTo(1, 0);
+                return;
             }
             // Prevent holding input
             while (~(Keyboard.keyPressed() = 0)) { }

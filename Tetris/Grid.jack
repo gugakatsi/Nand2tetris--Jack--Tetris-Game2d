@@ -25,7 +25,6 @@ class Grid {
         let gridArraySize = w * h;
         let gridArray = Array.new(gridArraySize); // FIXME: don't forget to call dispose!
 
-        do initGridArray();
         do simulateFullLines();
         // do clearFullLines();
 
@@ -37,7 +36,8 @@ class Grid {
         return;
     }
 
-    method void init() {
+    method void init() { // FIXME: RESET?
+        do initGridArray();
         return;
     }
 
@@ -97,22 +97,21 @@ class Grid {
                 let clearedRows = clearedRows + 1;
                 let lastClearedRow = rowStart;
                 do clearRow(rowStart);
+                do shiftDownRowsFrom(lastPartialRow, totalMixedLines, rowStart);
+                // let totalMixedLines = 0;
+                let lastPartialRow = rowStart;
             } else {
                 let isClear = isRowClear(rowStart, rowEnd);
                 if (isClear = -1) {
                     let lastPartialRow = rowStart;
                     let totalMixedLines = totalMixedLines + 1;
+                } else {
+                    let totalMixedLines = 0;
                 }
             }
 
             let rowStart = rowStart + width;
             let rowEnd = rowStart + arrW;
-        }
-
-        if (~(lastPartialRow = 0) & (clearedRows > 0)) {
-            // let gridArray[0] = 1;
-            // let gridArray[1] = 1;
-            do shiftDownRowsFrom(lastPartialRow, totalMixedLines, lastClearedRow);
         }
 
         do drawGrid();
@@ -240,6 +239,10 @@ class Grid {
         let rE = rowStart + (width - 1);
         let tmL = totalMixedLines;
         let targetRowStart = lastClearedRow;
+
+        do Output.printString("SHIFT_DOWN");
+        do Output.printInt(totalMixedLines);
+        do Output.println();
 
         while(tmL > 0) {
             do copyRowToTarget(rS, targetRowStart);

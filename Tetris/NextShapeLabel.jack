@@ -25,7 +25,7 @@ class NextShapeLabel {
         do buildBlock();
         return;
     }
-
+    
     method void buildBlock() {
         let blockShape = blockFactory.getBlockFor(nextShapeIndex, 0);
         let block = Block.new(0, 0, blockShape, 10); 

@@ -23,8 +23,8 @@ class Game {
         let eventEmitter = EventEmitter.new();
         let inputHandler = InputHandler.new();
         
-        let mainScene = MainScene.new();
-        let retryScene = RetryScene.new();
+        let mainScene = MainScene.new(this);
+        let retryScene = RetryScene.new(this);
 
         // inject subscribers into EventEmitter
         do eventEmitter.injectMainSceneSub(mainScene);
@@ -49,12 +49,56 @@ class Game {
         if (eventType = 1) { // Transition scene event
             if (data[0] = 0) {
                 // TODO: trans to RetryScene
-                do Output.printString("GAME OVER OVER");
-                do Output.println();
+                do transitionSceneTo(SCENE_MAIN, SCENE_RETRY);
             } else {
                 // TODO: trans to MainScene
+                do transitionSceneTo(SCENE_RETRY, SCENE_MAIN);
             }
         }
+
+        if (eventType = 4) { // GAME SPEED EVENT
+            if (data[0] = 0) { // Increase
+    
+            } else { // Decrease
+
+            }
+        }
+        return;
+    }
+
+    method void resetTickIntervalToDefault() {
+        let tickInterval = 150;
+        return;
+    }
+
+    method void incTickInterval() {
+        var int newInterval;
+        let newInterval = tickInterval + 20;
+        let tickInterval = newInterval;
+        return;
+    }
+
+    method void decTickInterval() {
+        var int newInterval;
+        let newInterval = tickInterval - 40;
+        let tickInterval = newInterval;
+        return;
+    }
+
+    method void transitionSceneTo(int prevScene, int newScene) {      
+        // do Output.printString("GAME OVER OVER");        
+        do Screen.clearScreen();
+        
+        if (prevScene = 0) {
+            do mainScene.resetScene();
+            let currentScene = SCENE_RETRY;
+        } else {
+            do retryScene.resetScene();
+            let currentScene = SCENE_MAIN;
+        }
+    
+        do Screen.clearScreen();
+
         return;
     }
 
@@ -71,15 +115,9 @@ class Game {
 
         return;
     }
-
+    
     method void update() {
         // Update game modules
-        // TICK
-        if ((tick - lastTock) > (tickInterval - 1)) {
-            do mainScene.tick(tick);
-            let lastTock = tick;
-        }
-
         // Poll for input first:
         // do inputHandler.update();
 
@@ -87,6 +125,12 @@ class Game {
 
         // Update scenes
         if (currentScene = SCENE_MAIN) {
+            // TICK
+            if ((tick - lastTock) > (tickInterval - 1)) {
+                do mainScene.tick(tick);
+                let lastTock = tick;
+            }
+
             do mainScene.update(tick);
         } else {
             do retryScene.update(tick);
@@ -96,9 +140,8 @@ class Game {
     }
 
     method void draw() {
-        do mainScene.draw();
-
         if (currentScene = SCENE_MAIN) {
+            do mainScene.draw();
         } else {
             do retryScene.draw();
         }

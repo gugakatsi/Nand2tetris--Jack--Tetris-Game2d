@@ -1,32 +1,34 @@
 function MainScene.new 0
-    push constant 15
+    push constant 17
     call Memory.alloc 1
     pop pointer 0
+    push argument 0
+    pop this 0
     push constant 15
     push constant 15
     push constant 10
     push constant 20
     call Grid.new 4
-    pop this 1
-    call BlockFactory.new 0
-    pop this 5
-    call BagRandom.new 0
     pop this 2
+    call BlockFactory.new 0
+    pop this 6
+    call BagRandom.new 0
+    pop this 3
     push constant 135
     push constant 15
     call Scores.new 2
-    pop this 3
-    push this 2
+    pop this 4
+    push this 3
     push constant 1
     call BagRandom.getNext 2
-    pop this 11
+    pop this 12
     push constant 0
     push constant 10
     push constant 20
-    push this 5
+    push this 6
     call NextShapeLabel.new 4
-    pop this 4
-    push this 3
+    pop this 5
+    push this 4
     call Scores.printScore 1
     pop temp 0
     push pointer 0
@@ -36,12 +38,14 @@ function MainScene.new 0
     push constant 123
     call MainScene.spawnBlock 2
     pop temp 0
-    push this 4
-    push this 11
+    push this 5
+    push this 12
     call NextShapeLabel.setNextShapeIndex 2
     pop temp 0
     push constant 0
-    pop this 14
+    pop this 15
+    push constant 1
+    pop this 16
     push pointer 0
     call MainScene.initPlayerActionQueue 1
     pop temp 0
@@ -51,7 +55,10 @@ function MainScene.resetScene 0
     push argument 0
     pop pointer 0
     push constant 0
-    pop this 14
+    pop this 15
+    push this 2
+    call Grid.init 1
+    pop temp 0
     push constant 0
     return
 function MainScene.checkForGameOver 2
@@ -63,7 +70,7 @@ label MainScene_0
     push local 1
     push constant 4
     lt
-    push this 14
+    push this 15
     push constant 0
     eq
     and
@@ -80,7 +87,7 @@ label MainScene_0
     if-goto MainScene_3
     push constant 1
     neg
-    pop this 14
+    pop this 15
     push constant 1
     call Array.new 1
     pop local 0
@@ -93,10 +100,9 @@ label MainScene_0
     push temp 0
     pop that 0
     push this 0
+    push constant 0
     push constant 1
-    push local 0
-    push constant 1
-    call EventEmitter.emit 4
+    call Game.transitionSceneTo 3
     pop temp 0
     goto MainScene_2
 label MainScene_3
@@ -114,15 +120,15 @@ function MainScene.initPlayerActionQueue 0
     pop pointer 0
     push constant 100
     call Array.new 1
-    pop this 12
-    push constant 0
     pop this 13
+    push constant 0
+    pop this 14
     push constant 0
     return
 function MainScene.addToPlayerActionQ 0
     push argument 0
     pop pointer 0
-    push this 13
+    push this 14
     push constant 99
     gt
     not
@@ -162,18 +168,18 @@ function MainScene.addToPlayerActionQ 0
     goto MainScene_4
 label MainScene_5
 label MainScene_4
+    push this 14
     push this 13
-    push this 12
     add
     push argument 1
     pop temp 0
     pop pointer 1
     push temp 0
     pop that 0
-    push this 13
+    push this 14
     push constant 1
     add
-    pop this 13
+    pop this 14
     push constant 0
     return
 function MainScene.printArray 1
@@ -214,7 +220,7 @@ function MainScene.injectEventEmitter 0
     push argument 0
     pop pointer 0
     push argument 1
-    pop this 0
+    pop this 1
     push constant 0
     return
 function MainScene.handleEvent 0
@@ -250,34 +256,36 @@ function MainScene.spawnBlock 0
     push argument 0
     pop pointer 0
     push constant 0
+    pop this 11
+    push this 12
     pop this 10
-    push this 5
-    push this 11
+    push this 6
+    push this 12
     push constant 0
     call BlockFactory.getBlockFor 3
-    pop this 6
+    pop this 7
     push constant 0
     push constant 0
-    push this 6
+    push this 7
     push constant 10
     call Block.new 4
-    pop this 7
-    push this 7
+    pop this 8
+    push this 8
     push constant 3
     push constant 10
     push constant 20
     call Block.mapShapeTo 4
-    pop this 8
-    push this 7
+    pop this 9
     push this 8
+    push this 9
     call Block.setMappedShape 2
     pop temp 0
-    push this 2
+    push this 3
     push argument 1
     call BagRandom.getNext 2
-    pop this 11
-    push this 4
-    push this 11
+    pop this 12
+    push this 5
+    push this 12
     call NextShapeLabel.setNextShapeIndex 2
     pop temp 0
     push constant 0
@@ -286,9 +294,9 @@ function MainScene.despawnBlock 0
     push argument 0
     pop pointer 0
     push constant 0
-    pop this 6
-    push constant 0
     pop this 7
+    push constant 0
+    pop this 8
     push constant 0
     return
 function MainScene.handleKeyInput 0
@@ -348,17 +356,17 @@ label MainScene_20
 function MainScene.tick 4
     push argument 0
     pop pointer 0
-    push this 7
+    push this 8
     push constant 0
     push constant 10
     call Block.move 3
     pop local 0
-    push this 1
+    push this 2
     push local 0
     push constant 4
     call Grid.canPlacePiece 3
     pop local 1
-    push this 1
+    push this 2
     push local 0
     push constant 4
     call Grid.collidesWithRockBottom 3
@@ -373,14 +381,14 @@ function MainScene.tick 4
     and
     not
     if-goto MainScene_23
-    push this 7
+    push this 8
     push constant 10
     push constant 20
     push constant 15
     push constant 15
     call Block.clearDraw 5
     pop temp 0
-    push this 7
+    push this 8
     push local 0
     call Block.setMappedShape 2
     pop temp 0
@@ -397,7 +405,7 @@ label MainScene_22
     or
     not
     if-goto MainScene_25
-    push this 7
+    push this 8
     push constant 10
     push constant 20
     push constant 15
@@ -405,12 +413,23 @@ label MainScene_22
     call Block.clearDraw 5
     pop temp 0
     push pointer 0
-    push this 7
+    push this 8
     call Block.getMappedShape 1
     call MainScene.checkForGameOver 2
     pop temp 0
-    push this 1
-    push this 7
+    push this 15
+    push constant 1
+    neg
+    eq
+    not
+    if-goto MainScene_27
+    push constant 0
+    return
+    goto MainScene_26
+label MainScene_27
+label MainScene_26
+    push this 2
+    push this 8
     call Block.getMappedShape 1
     push constant 4
     call Grid.lockPiece 3
@@ -428,13 +447,13 @@ label MainScene_22
     push constant 1
     push local 3
     add
-    push this 1
+    push this 2
     call Grid.clearFullLines 1
     pop temp 0
     pop pointer 1
     push temp 0
     pop that 0
-    push this 3
+    push this 4
     push constant 1
     push local 3
     add
@@ -445,21 +464,37 @@ label MainScene_22
     push constant 0
     push local 3
     add
-    push this 3
+    push this 4
     call Scores.getScore 1
     pop temp 0
     pop pointer 1
     push temp 0
     pop that 0
-    push this 0
+    push this 1
     push constant 2
     push local 3
     push constant 2
     call EventEmitter.emit 4
     pop temp 0
-    push this 3
+    push this 4
     call Scores.printScore 1
     pop temp 0
+    push this 16
+    push this 4
+    call Scores.getLevel 1
+    eq
+    not
+    not
+    if-goto MainScene_29
+    push this 0
+    call Game.decTickInterval 1
+    pop temp 0
+    push this 4
+    call Scores.getLevel 1
+    pop this 16
+    goto MainScene_28
+label MainScene_29
+label MainScene_28
     goto MainScene_24
 label MainScene_25
 label MainScene_24
@@ -468,7 +503,7 @@ label MainScene_24
 function MainScene.init 0
     push argument 0
     pop pointer 0
-    push this 1
+    push this 2
     call Grid.init 1
     pop temp 0
     push constant 0
@@ -483,39 +518,39 @@ function MainScene.update 7
     eq
     not
     not
-    if-goto MainScene_27
+    if-goto MainScene_31
     push pointer 0
     push local 5
     call MainScene.handleKeyInput 2
     pop temp 0
-label MainScene_28
+label MainScene_32
     call Keyboard.keyPressed 0
     push constant 0
     eq
     not
     not
-    if-goto MainScene_29
-    goto MainScene_28
-label MainScene_29
-    goto MainScene_26
-label MainScene_27
-label MainScene_26
-    push this 7
+    if-goto MainScene_33
+    goto MainScene_32
+label MainScene_33
+    goto MainScene_30
+label MainScene_31
+label MainScene_30
+    push this 8
     push constant 0
     eq
     not
     not
-    if-goto MainScene_31
+    if-goto MainScene_35
     push constant 0
     pop local 0
-label MainScene_32
+label MainScene_36
     push local 0
-    push this 13
+    push this 14
     lt
     not
-    if-goto MainScene_33
+    if-goto MainScene_37
     push local 0
-    push this 12
+    push this 13
     add
     pop pointer 1
     push that 0
@@ -533,13 +568,13 @@ label MainScene_32
     eq
     or
     not
-    if-goto MainScene_35
-    push this 7
+    if-goto MainScene_39
+    push this 8
     push local 3
     push constant 10
     call Block.move 3
     pop local 6
-    push this 1
+    push this 2
     push local 6
     push constant 4
     call Grid.canPlacePiece 3
@@ -548,58 +583,58 @@ label MainScene_32
     push constant 0
     eq
     not
-    if-goto MainScene_37
-    push this 7
+    if-goto MainScene_41
+    push this 8
     push constant 10
     push constant 20
     push constant 15
     push constant 15
     call Block.clearDraw 5
     pop temp 0
-    push this 7
+    push this 8
     push local 6
     call Block.setMappedShape 2
     pop temp 0
-    goto MainScene_36
-label MainScene_37
-label MainScene_36
-    goto MainScene_34
-label MainScene_35
-label MainScene_34
+    goto MainScene_40
+label MainScene_41
+label MainScene_40
+    goto MainScene_38
+label MainScene_39
+label MainScene_38
     push local 3
     push constant 2
     eq
     not
-    if-goto MainScene_39
-    push this 10
+    if-goto MainScene_43
+    push this 11
     push constant 1
     add
-    pop this 10
-    push this 10
+    pop this 11
+    push this 11
     push constant 3
     gt
     not
-    if-goto MainScene_41
+    if-goto MainScene_45
     push constant 0
-    pop this 10
-    goto MainScene_40
-label MainScene_41
-label MainScene_40
-    push this 7
-    push this 5
-    push this 9
+    pop this 11
+    goto MainScene_44
+label MainScene_45
+label MainScene_44
+    push this 8
+    push this 6
     push this 10
+    push this 11
     call BlockFactory.getBlockFor 3
     call Block.setShape 2
     pop temp 0
-    push this 7
-    push this 7
+    push this 8
+    push this 8
     call Block.getMappedShapeOffset 1
     push constant 10
     push constant 20
     call Block.mapShapeTo 4
     pop local 6
-    push this 1
+    push this 2
     push local 6
     push constant 4
     call Grid.canPlacePiece 3
@@ -608,69 +643,69 @@ label MainScene_40
     push constant 0
     eq
     not
-    if-goto MainScene_43
-    push this 7
+    if-goto MainScene_47
+    push this 8
     push constant 10
     push constant 20
     push constant 15
     push constant 15
     call Block.clearDraw 5
     pop temp 0
-    push this 7
+    push this 8
     push local 6
     call Block.setMappedShape 2
     pop temp 0
+    goto MainScene_46
+label MainScene_47
+label MainScene_46
     goto MainScene_42
 label MainScene_43
 label MainScene_42
-    goto MainScene_38
-label MainScene_39
-label MainScene_38
     push local 3
     push constant 3
     eq
     not
-    if-goto MainScene_45
-    goto MainScene_44
-label MainScene_45
-label MainScene_44
+    if-goto MainScene_49
+    goto MainScene_48
+label MainScene_49
+label MainScene_48
     push local 0
     push constant 1
     add
     pop local 0
-    goto MainScene_32
-label MainScene_33
+    goto MainScene_36
+label MainScene_37
     push constant 0
-    pop this 13
-    goto MainScene_30
-label MainScene_31
-label MainScene_30
+    pop this 14
+    goto MainScene_34
+label MainScene_35
+label MainScene_34
     push constant 0
     return
 function MainScene.draw 0
     push argument 0
     pop pointer 0
-    push this 1
+    push this 2
     call Grid.draw 1
     pop temp 0
-    push this 4
+    push this 5
     call NextShapeLabel.draw 1
     pop temp 0
-    push this 7
+    push this 8
     push constant 0
     eq
     not
     not
-    if-goto MainScene_47
-    push this 7
+    if-goto MainScene_51
+    push this 8
     push constant 10
     push constant 20
     push constant 15
     push constant 15
     call Block.draw 5
     pop temp 0
-    goto MainScene_46
-label MainScene_47
-label MainScene_46
+    goto MainScene_50
+label MainScene_51
+label MainScene_50
     push constant 0
     return
