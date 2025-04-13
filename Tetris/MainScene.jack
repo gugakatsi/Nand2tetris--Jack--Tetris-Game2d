@@ -12,10 +12,11 @@
         field Array currentBlockCoords;
         field int blockIndex;
         field int blockRotationIndex;
+        field int nextShapeIndex;
 
         field Array playerActionQueue;
         field int playerActionQueueIndex;
-
+        
         field int gameState;
 
         constructor MainScene new() {
@@ -23,14 +24,15 @@
             let blockFactory = BlockFactory.new();
             let bagRandom = BagRandom.new(); 
             let scores = Scores.new(135, 15);
-            let nextShapeLabel = NextShapeLabel.new(0);
-            
 
+            let nextShapeIndex = bagRandom.getNext(1);
+            let nextShapeLabel = NextShapeLabel.new(0, 10, 20, blockFactory);
+            
             do scores.printScore();
 
             do initPlayerActionQueue();
             do spawnBlock(123);
-            do nextShapeLabel.setNextShapeIndex(blockIndex);
+            do nextShapeLabel.setNextShapeIndex(nextShapeIndex);
 
             let gameState = 0;
 
@@ -113,12 +115,14 @@
 
         method void spawnBlock(int tick) {
             let blockRotationIndex = 0;
-            let blockIndex = bagRandom.getNext(tick);
-
-            let currentBlockShape = blockFactory.getBlockFor(blockIndex, 0);
+            let currentBlockShape = blockFactory.getBlockFor(nextShapeIndex, 0);
             let currentBlock = Block.new(0, 0, currentBlockShape, 10); 
             let currentBlockCoords = currentBlock.mapShapeTo(3, 10, 20);
             do currentBlock.setMappedShape(currentBlockCoords);
+
+            let nextShapeIndex = bagRandom.getNext(tick);
+            do nextShapeLabel.setNextShapeIndex(nextShapeIndex); // TODO: as event?
+
             return;
         }
 

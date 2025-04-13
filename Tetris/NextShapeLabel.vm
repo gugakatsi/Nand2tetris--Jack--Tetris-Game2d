@@ -1,41 +1,49 @@
 function NextShapeLabel.new 0
-    push constant 5
+    push constant 7
     call Memory.alloc 1
     pop pointer 0
+    push argument 3
+    pop this 3
     push argument 0
     pop this 0
+    push argument 1
+    pop this 5
+    push argument 2
+    pop this 6
+    push pointer 0
+    call NextShapeLabel.init 1
+    pop temp 0
     push pointer 0
     return
-function NextShapeLabel.init 1
+function NextShapeLabel.init 0
     push argument 0
     pop pointer 0
-    push constant 16
-    call Array.new 1
-    pop local 0
     push pointer 0
     call NextShapeLabel.printLabel 1
     pop temp 0
-    push argument 1
-    pop this 3
+    push pointer 0
+    call NextShapeLabel.buildBlock 1
+    pop temp 0
     push constant 0
-    push constant 0
-    push local 0
-    push constant 10
-    call Block.new 4
-    pop this 1
+    return
+function NextShapeLabel.buildBlock 0
+    push argument 0
+    pop pointer 0
     push this 3
     push this 0
     push constant 0
     call BlockFactory.getBlockFor 3
     pop this 2
-    push this 1
+    push constant 0
+    push constant 0
     push this 2
-    call Block.setShape 2
-    pop temp 0
+    push constant 10
+    call Block.new 4
+    pop this 1
     push this 1
-    push constant 1
-    push constant 4
-    push constant 4
+    push constant 10
+    push constant 10
+    push constant 20
     call Block.mapShapeTo 4
     pop this 4
     push this 1
@@ -51,8 +59,10 @@ function NextShapeLabel.printLabel 0
     push constant 30
     call Output.moveCursor 2
     pop temp 0
-    push constant 4
+    push constant 5
     call String.new 1
+    push constant 32
+    call String.appendChar 2
     push constant 78
     call String.appendChar 2
     push constant 69
@@ -71,10 +81,10 @@ function NextShapeLabel.draw 0
     push argument 0
     pop pointer 0
     push this 1
-    push constant 4
-    push constant 4
-    push constant 240
-    push constant 30
+    push this 5
+    push this 6
+    push constant 250
+    push constant 15
     call Block.draw 5
     pop temp 0
     push constant 0
@@ -82,7 +92,17 @@ function NextShapeLabel.draw 0
 function NextShapeLabel.setNextShapeIndex 0
     push argument 0
     pop pointer 0
+    push this 1
+    push constant 10
+    push constant 20
+    push constant 250
+    push constant 15
+    call Block.clearDraw 5
+    pop temp 0
     push argument 1
     pop this 0
+    push pointer 0
+    call NextShapeLabel.buildBlock 1
+    pop temp 0
     push constant 0
     return
