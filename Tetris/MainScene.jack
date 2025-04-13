@@ -122,8 +122,8 @@
 
         method void spawnBlock(int tick) {
             let blockRotationIndex = 0;
-            let blockIndex = nextShapeIndex;
-            let currentBlockShape = blockFactory.getBlockFor(nextShapeIndex, 0);
+            let blockIndex = nextShapeIndex; // = nextShapeIndex
+            let currentBlockShape = blockFactory.getBlockFor(blockIndex, 0);
             let currentBlock = Block.new(0, 0, currentBlockShape, 10); 
             let currentBlockCoords = currentBlock.mapShapeTo(3, 10, 20);
             do currentBlock.setMappedShape(currentBlockCoords);
@@ -245,8 +245,13 @@
                         do currentBlock.setShape(blockFactory.getBlockFor(blockIndex, blockRotationIndex));
                         let nextMove = currentBlock.mapShapeTo(currentBlock.getMappedShapeOffset(), 10, 20);
                         let canPlace = grid.canPlacePiece(nextMove, 4);
+                        do currentBlock.calculateOffsetBox(10);
+                        // 
 
-                        if (canPlace = 0) {
+                        // 
+                        let canRotate = currentBlock.isLegalMoveInOffsets(nextMove, 4);
+
+                        if ((canPlace = 0) & (canRotate = 0)) {
                             do currentBlock.clearDraw(10, 20, 15, 15);
                             do currentBlock.setMappedShape(nextMove);
                         }

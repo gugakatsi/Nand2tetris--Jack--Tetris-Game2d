@@ -260,7 +260,7 @@ function MainScene.spawnBlock 0
     push this 12
     pop this 10
     push this 6
-    push this 12
+    push this 10
     push constant 0
     call BlockFactory.getBlockFor 3
     pop this 7
@@ -639,9 +639,22 @@ label MainScene_44
     push constant 4
     call Grid.canPlacePiece 3
     pop local 1
+    push this 8
+    push constant 10
+    call Block.calculateOffsetBox 2
+    pop temp 0
+    push this 8
+    push local 6
+    push constant 4
+    call Block.isLegalMoveInOffsets 3
+    pop local 2
     push local 1
     push constant 0
     eq
+    push local 2
+    push constant 0
+    eq
+    and
     not
     if-goto MainScene_47
     push this 8

@@ -276,7 +276,7 @@ class Grid {
         var int i, canPlace;
         let i = 0;
         let canPlace = 0;
-
+    
         while ((i < size) & (canPlace = 0)) {
             if (gridArray[blockShape[i]] = 1) {
                 let canPlace = -1;
@@ -286,6 +286,10 @@ class Grid {
         }
 
         return canPlace;
+    }
+
+    method boolean isShapeTightlyGrouped(Array shape, int size) {
+        return 0;
     }
 
     // 0 -> Yes -1 -> No

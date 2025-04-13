@@ -3,6 +3,10 @@ class BlockFactory {
     field Array iTet90;
     field Array iTet180;
     field Array iTet270;
+    field Array iTet0Checker;
+    field Array iTet90Checker;
+    field Array iTet180Checker;
+    field Array iTet270Checker;
     field int TET_TYPE_I;
 
     field Array oTet0;
@@ -45,6 +49,7 @@ class BlockFactory {
 
         do initTypes();
         do initMatrixes();
+        do initRotationCheckers();
 
         return this;
     }
@@ -227,7 +232,7 @@ class BlockFactory {
         let lTet90[1] = 1;
         let lTet90[5] = 1;
         let lTet90[9] = 1;
-        let lTet90[100] = 1;
+        let lTet90[10] = 1;
 
         let lTet180 = Array.new(shapeSize);
         do fillArrValuesWith(lTet180, 0);
@@ -244,6 +249,77 @@ class BlockFactory {
         let lTet270[9] = 1;
 
         return;
+    }
+
+    method void initRotationCheckers() {
+        // 0
+        let iTet0Checker = Array.new(3);
+        let iTet0Checker[0] = -1;
+        let iTet0Checker[1] = -1;
+        let iTet0Checker[2] = -1;
+        let iTet90Checker = Array.new(3);
+        let iTet90Checker[0] = -10;
+        let iTet90Checker[1] = -10;
+        let iTet90Checker[2] = -10;
+        let iTet180Checker = Array.new(3);
+        let iTet180Checker[0] = -1;
+        let iTet180Checker[1] = -1;
+        let iTet180Checker[2] = -1;
+        let iTet270Checker = Array.new(3);
+        let iTet270Checker[0] = -10;
+        let iTet270Checker[1] = -10;
+        let iTet270Checker[2] = -10;
+
+        // 1 
+
+        return;
+    }
+
+    method int isValidRotation(Array mappedShape, int size, int blockIndex, int rotationIndex) {
+        var int i, isValid;
+        var Array rotationChecker;
+        var int row1, row2;
+
+        let i = 0;
+        let isValid = 0;
+
+        // Select the correct delta checker array
+        if (rotationIndex = 0) {
+            let rotationChecker = iTet0Checker;
+        }
+
+        if (rotationIndex = 1) {
+            let rotationChecker = iTet90Checker;
+        }
+
+        if (rotationIndex = 2) {
+            let rotationChecker = iTet180Checker;
+        }
+
+        if (rotationIndex = 3) {
+            let rotationChecker = iTet270Checker;
+        }
+
+        while ((i < (size - 1)) & (isValid = 0)) {
+            // Check delta
+            if (~((mappedShape[i + 1] - mappedShape[i]) = rotationChecker[i])) {
+                let isValid = -1;
+            }
+
+            // Catch horizontal wrap: row should not change between i and i+1
+            if ((rotationIndex = 0) | (rotationIndex = 2)) {
+                let row1 = (mappedShape[i] / 10);
+                let row2 = (mappedShape[i + 1] / 10);
+
+                if (~(row1 = row2)) {
+                    let isValid = -1;
+                }
+            }
+
+            let i = i + 1;
+        }
+
+        return isValid;
     }
 
     method void fillArrValuesWith(Array arr, int value) {
